@@ -29,6 +29,28 @@
       "explanation": "find — real vaqtda FS'ni aylanadi (sekin, aniq). locate — tayyor DB'dan (tez, `updatedb`gacha eskirgan). which/type — PATH'dagi buyruq. whereis — binary, man, source."
     },
     {
+      "id": 31280,
+      "code": "LZ06",
+      "level": "J",
+      "type": "card",
+      "topic": "Find & archives",
+      "domain": "linux",
+      "section": "v10",
+      "question": "`tar` bilan arxiv yaratish, ko'rish, ochish. `c`, `x`, `t`, `z`, `J`, `f` nima?",
+      "explanation": "`c` create, `x` extract, `t` list, `f` fayl nomi, `v` verbose, `z` gzip, `j` bzip2, `J` xz, `--zstd`. `-C` — boshqa katalogga ochish."
+    },
+    {
+      "id": 30580,
+      "code": "LX26",
+      "level": "J",
+      "type": "card",
+      "topic": "Find & archives",
+      "domain": "linux",
+      "section": "v10",
+      "question": "Log fayldan eng ko'p uchragan 10 ta IP'ni qanday chiqarasan?",
+      "explanation": "uniq faqat ketma-ket takrorlarni sanaydi — oldin sort shart. Katta fayllarda `sort -S 50% --parallel` yoki awk'da assotsiativ massiv: `awk '{c[$1]++} END {for (i in c) print c[i], i}' | sort -rn | head`. Real vaqtda: `tail -F`."
+    },
+    {
       "id": 31277,
       "code": "LZ03",
       "level": "M",
@@ -60,17 +82,6 @@
       "section": "v10",
       "question": "`find | xargs` da bo'shliqli fayl nomi muammosi va `-print0 | xargs -0` yechimi?",
       "explanation": "xargs default bo'shliq/yangi qator bo'yicha bo'ladi — `my file.txt` ikki argumentga aylanadi, noto'g'ri faylga amal qilinadi. Yechim: NUL ajratuvchi."
-    },
-    {
-      "id": 31280,
-      "code": "LZ06",
-      "level": "J",
-      "type": "card",
-      "topic": "Find & archives",
-      "domain": "linux",
-      "section": "v10",
-      "question": "`tar` bilan arxiv yaratish, ko'rish, ochish. `c`, `x`, `t`, `z`, `J`, `f` nima?",
-      "explanation": "`c` create, `x` extract, `t` list, `f` fayl nomi, `v` verbose, `z` gzip, `j` bzip2, `J` xz, `--zstd`. `-C` — boshqa katalogga ochish."
     },
     {
       "id": 31281,

@@ -40,6 +40,17 @@
       "explanation": "Partition — alohida bo'lim, o'lchamni o'zgartirish qiyin. File — moslashuvchan, zamonaviy kernel'da tezligi deyarli bir xil. Cloud VM'da odatda file."
     },
     {
+      "id": 31237,
+      "code": "LW10",
+      "level": "J",
+      "type": "card",
+      "topic": "Swap & quotas",
+      "domain": "linux",
+      "section": "v7",
+      "question": "Disk quota nima va nega kerak?",
+      "explanation": "User/group (yoki project) uchun FS'da joy va inode limiti. Bitta user butun diskni to'ldirmasligi uchun — shared host, /home, multi-tenant."
+    },
+    {
       "id": 31231,
       "code": "LW04",
       "level": "M",
@@ -84,39 +95,6 @@
       "explanation": "zram — RAM ichida siqilgan block device, swap sifatida (disk yo'q). zswap — disk swap oldidagi siqilgan cache. Ikkalasi IO'ni kamaytiradi, CPU sarflaydi."
     },
     {
-      "id": 31235,
-      "code": "LW08",
-      "level": "S",
-      "type": "card",
-      "topic": "Swap & quotas",
-      "domain": "linux",
-      "section": "v7",
-      "question": "Kubernetes node'da swap: nega tarixan o'chirilgan va hozir holat qanday?",
-      "explanation": "Kubelet swap bilan ishga tushmasdi — memory limit/QoS va eviction hisoblari swap'ni hisobga olmasdi, latency oldindan aytib bo'lmasdi. K8s 1.28+ NodeSwap (LimitedSwap, cgroup v2), faqat Burstable pod'lar."
-    },
-    {
-      "id": 31236,
-      "code": "LW09",
-      "level": "S",
-      "type": "card",
-      "topic": "Swap & quotas",
-      "domain": "linux",
-      "section": "v7",
-      "question": "Production DB serverda swap: yoqasanmi? Argumentlar.",
-      "explanation": "Kichik swap + past swappiness — tavsiya: OOM kill o'rniga yumshoq bufer, kerakmas page'lar chiqadi. Katta swap — thrashing, latency. Monitoring: si/so alert."
-    },
-    {
-      "id": 31237,
-      "code": "LW10",
-      "level": "J",
-      "type": "card",
-      "topic": "Swap & quotas",
-      "domain": "linux",
-      "section": "v7",
-      "question": "Disk quota nima va nega kerak?",
-      "explanation": "User/group (yoki project) uchun FS'da joy va inode limiti. Bitta user butun diskni to'ldirmasligi uchun — shared host, /home, multi-tenant."
-    },
-    {
       "id": 31238,
       "code": "LW11",
       "level": "M",
@@ -150,6 +128,28 @@
       "explanation": "XFS quota mount paytida yoqiladi (`uquota,pquota`), `xfs_quota` bilan boshqariladi, journaled. Project quota — katalog daraxti uchun limit (user'dan qat'i nazar)."
     },
     {
+      "id": 31235,
+      "code": "LW08",
+      "level": "S",
+      "type": "card",
+      "topic": "Swap & quotas",
+      "domain": "linux",
+      "section": "v7",
+      "question": "Kubernetes node'da swap: nega tarixan o'chirilgan va hozir holat qanday?",
+      "explanation": "Kubelet swap bilan ishga tushmasdi — memory limit/QoS va eviction hisoblari swap'ni hisobga olmasdi, latency oldindan aytib bo'lmasdi. K8s 1.28+ NodeSwap (LimitedSwap, cgroup v2), faqat Burstable pod'lar."
+    },
+    {
+      "id": 31236,
+      "code": "LW09",
+      "level": "S",
+      "type": "card",
+      "topic": "Swap & quotas",
+      "domain": "linux",
+      "section": "v7",
+      "question": "Production DB serverda swap: yoqasanmi? Argumentlar.",
+      "explanation": "Kichik swap + past swappiness — tavsiya: OOM kill o'rniga yumshoq bufer, kerakmas page'lar chiqadi. Katta swap — thrashing, latency. Monitoring: si/so alert."
+    },
+    {
       "id": 31241,
       "code": "LW14",
       "level": "S",
@@ -159,6 +159,17 @@
       "section": "v7",
       "question": "Multi-tenant platformada diskni qanday cheklaysan: quota, LVM, cgroup, K8s?",
       "explanation": "Variantlar: user/project quota (bitta FS), alohida LV/volume (qattiq izolyatsiya), K8s `ephemeral-storage` limit + PVC o'lchami, loop/overlay `size=`. cgroup disk hajmini emas, IO'ni cheklaydi."
+    },
+    {
+      "id": 30567,
+      "code": "LX13",
+      "level": "S",
+      "type": "card",
+      "topic": "Swap & quotas",
+      "domain": "linux",
+      "section": "v7",
+      "question": "Swap production serverda: yoqish kerakmi?",
+      "explanation": "Swapping boshlangan servis ko'pincha 'o'lik emas, lekin foydasiz' holatga tushadi — tez o'lib qayta ishga tushish yaxshiroq bo'lishi mumkin. Yangi K8s versiyalarida swap qo'llab-quvvatlash (NodeSwap) bor, lekin ehtiyotkorlik bilan."
     }
   ]
 }
