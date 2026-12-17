@@ -1,0 +1,99 @@
+{
+  "id": "v13",
+  "name": "Network & troubleshooting",
+  "domain": "linux",
+  "topics": [
+    "Troubleshooting"
+  ],
+  "questions": [
+    {
+      "id": 30560,
+      "code": "LX6",
+      "level": "M",
+      "type": "card",
+      "topic": "Troubleshooting",
+      "domain": "linux",
+      "section": "v13",
+      "question": "Qaysi jarayon 8080 portni band qilganini qanday topasan?",
+      "explanation": "ss — netstat'ning zamonaviy va tezroq o'rnini bosuvchisi: -l listening, -t TCP, -n raqamli, -p jarayon (boshqa foydalanuvchi jarayoni uchun root kerak). 'address already in use' ko'pincha eski jarayon yoki TIME_WAIT (SO_REUSEADDR yechadi)."
+    },
+    {
+      "id": 30571,
+      "code": "LX17",
+      "level": "M",
+      "type": "card",
+      "topic": "Troubleshooting",
+      "domain": "linux",
+      "section": "v13",
+      "question": "Serverda minglab `TIME_WAIT` ulanishlar. Muammomi?",
+      "explanation": "tcp_tw_recycle NAT ortidagi clientlarni buzardi va Linux 4.12 da olib tashlandi. Haqiqiy belgisi: 'cannot assign requested address' (ephemeral port tugashi, ip_local_port_range). Eng yaxshi yechim — ulanishlarni qayta ishlatish."
+    },
+    {
+      "id": 30572,
+      "code": "LX18",
+      "level": "M",
+      "type": "card",
+      "topic": "Troubleshooting",
+      "domain": "linux",
+      "section": "v13",
+      "question": "DNS muammosini qanday tekshirasan?",
+      "explanation": "dig resolv.conf'dan foydalanadi, lekin nsswitch/hosts'ni chetlab o'tadi — getent ilova bilan bir xil yo'ldan yuradi. K8s'da ndots:5 tashqi domenlar uchun ko'p ortiqcha so'rov beradi (FQDN oxiriga nuqta yoki ndots kamaytirish)."
+    },
+    {
+      "id": 30575,
+      "code": "LX21",
+      "level": "M",
+      "type": "card",
+      "topic": "Troubleshooting",
+      "domain": "linux",
+      "section": "v13",
+      "question": "SSH serverni qanday xavfsizlashtirasan?",
+      "explanation": "Zamonaviy yondashuv: SSH kalitlar o'rniga qisqa muddatli sertifikatlar (Vault SSH CA, Teleport) yoki umuman SSH'siz boshqaruv (AWS SSM). Port o'zgartirish faqat log shovqinini kamaytiradi, xavfsizlik bermaydi."
+    },
+    {
+      "id": 30542,
+      "code": "DO8",
+      "level": "M",
+      "type": "card",
+      "topic": "Troubleshooting",
+      "domain": "linux",
+      "section": "v13",
+      "question": "Load average 16, CPU foydalanish esa 10%. Nima bo'lishi mumkin?",
+      "explanation": "Linux'da load = running + runnable + D-state. Yuqori iowait, to'yingan disk (%util ~100) yoki osilib qolgan tarmoq fayl tizimi odatiy sabablar. Load'ni yadrolar soni bilan solishtiring (`nproc`)."
+    },
+    {
+      "id": 30573,
+      "code": "LX19",
+      "level": "S",
+      "type": "card",
+      "topic": "Troubleshooting",
+      "domain": "linux",
+      "section": "v13",
+      "question": "`curl` sekin — 5 soniya kutib keyin javob beradi. Qayerda yo'qolayotganini qanday aniqlaysan?",
+      "explanation": "`curl -o /dev/null -s -w '%{time_namelookup} %{time_connect} %{time_appconnect} %{time_starttransfer}\\n' URL`. Aynan 5s — ko'pincha DNS (AAAA so'rovi javobsiz, resolver timeout 5s) yoki IPv6 ga urinib keyin IPv4 ga o'tish. Chuqurroq: tcpdump."
+    },
+    {
+      "id": 30574,
+      "code": "LX20",
+      "level": "S",
+      "type": "card",
+      "topic": "Troubleshooting",
+      "domain": "linux",
+      "section": "v13",
+      "question": "`iptables`/`nftables` da DROP va REJECT farqi?",
+      "explanation": "Ichki tarmoqda REJECT diagnostikani osonlashtiradi va tez fail beradi; tashqi hujumchilarga DROP kam ma'lumot beradi. Debugging: `iptables -L -n -v` hisoblagichlari, `conntrack -L`; to'lgan conntrack jadvali ('nf_conntrack: table full') paketlarni tashlaydi."
+    },
+    {
+      "id": 30544,
+      "code": "DO10",
+      "level": "S",
+      "type": "card",
+      "topic": "Troubleshooting",
+      "domain": "linux",
+      "section": "v13",
+      "question": "Production serverda ilova sekinlashdi. Linux darajasida qanday tekshirasan?",
+      "explanation": "Brendan Gregg'ning '60 soniyada Linux tahlili' ro'yxati — intervyuda tizimli yondashuvni ko'rsatish muhim, tasodifiy buyruqlarni emas.",
+      "source": "https://www.brendangregg.com/usemethod.html"
+    }
+  ]
+}

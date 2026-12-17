@@ -430,6 +430,13 @@
       "file": "sections/v5-unix-distributions.json"
     },
     {
+      "id": "v12",
+      "name": "Kernel & internals",
+      "domain": "linux",
+      "count": 13,
+      "file": "sections/v12-kernel-internals.json"
+    },
+    {
       "id": "v6",
       "name": "Shell",
       "domain": "linux",
@@ -447,14 +454,21 @@
       "id": "v10",
       "name": "Find, xargs & archives",
       "domain": "linux",
-      "count": 20,
+      "count": 11,
       "file": "sections/v10-find-xargs-archives.json"
+    },
+    {
+      "id": "v4",
+      "name": "Linux filesystems",
+      "domain": "linux",
+      "count": 31,
+      "file": "sections/v4-linux-filesystems.json"
     },
     {
       "id": "v1",
       "name": "LVM: PV, VG, LV",
       "domain": "linux",
-      "count": 27,
+      "count": 28,
       "file": "sections/v1-lvm.json"
     },
     {
@@ -468,7 +482,7 @@
       "id": "v2",
       "name": "Linux users, groups, permissions",
       "domain": "linux",
-      "count": 20,
+      "count": 18,
       "file": "sections/v2-linux-users.json"
     },
     {
@@ -479,11 +493,11 @@
       "file": "sections/v3-package-management.json"
     },
     {
-      "id": "v4",
-      "name": "Linux filesystems",
+      "id": "v11",
+      "name": "Processes & memory",
       "domain": "linux",
-      "count": 31,
-      "file": "sections/v4-linux-filesystems.json"
+      "count": 9,
+      "file": "sections/v11-processes-memory.json"
     },
     {
       "id": "v16",
@@ -496,169 +510,15 @@
       "id": "v8",
       "name": "Boot loaders & runlevels",
       "domain": "linux",
-      "count": 17,
+      "count": 15,
       "file": "sections/v8-boot-runlevels.json"
     },
     {
-      "id": "v14",
-      "name": "systemd, services & cron",
-      "domain": "linux",
-      "count": 22,
-      "file": "sections/v14-systemd-services.json"
-    },
-    {
-      "id": "v11",
-      "name": "Kernel & processes",
-      "domain": "linux",
-      "count": 31,
-      "file": "sections/v11-kernel-processes.json"
-    },
-    {
-      "id": "v12",
-      "name": "Memory, disk & troubleshooting",
-      "domain": "linux",
-      "count": 40,
-      "file": "sections/v12-troubleshooting.json"
-    },
-    {
       "id": "v13",
-      "name": "Linux networking & security",
+      "name": "Network & troubleshooting",
       "domain": "linux",
-      "count": 30,
-      "file": "sections/v13-linux-net-security.json"
-    },
-    {
-      "id": "v17",
-      "name": "TCP/IP & network config",
-      "domain": "linux",
-      "count": 25,
-      "file": "sections/v17-tcpip-netconfig.json"
-    },
-    {
-      "id": "v15",
-      "name": "SSH & remote access",
-      "domain": "linux",
-      "count": 16,
-      "file": "sections/v15-ssh.json"
-    },
-    {
-      "id": "v18",
-      "name": "TLS, certificates & Nginx",
-      "domain": "linux",
-      "count": 18,
-      "file": "sections/v18-tls-nginx.json"
-    },
-    {
-      "id": "v19",
-      "name": "Ops: time, backup, automation",
-      "domain": "linux",
-      "count": 21,
-      "file": "sections/v19-ops-practices.json"
-    },
-    {
-      "id": "v20",
-      "name": "Server bilan ishlash",
-      "domain": "linux",
-      "count": 46,
-      "file": "sections/v20-server-ops.json"
-    },
-    {
-      "id": "h23",
-      "name": "Linux internals, processes & memory",
-      "domain": "linux",
-      "count": 60,
-      "file": "sections/h23-linux-internals-processes-memory.json"
-    },
-    {
-      "id": "h24",
-      "name": "Kernel tuning & performance",
-      "domain": "linux",
-      "count": 39,
-      "file": "sections/h24-kernel-tuning-performance.json"
-    },
-    {
-      "id": "h25",
-      "name": "Advanced Linux internals & storage",
-      "domain": "linux",
-      "count": 100,
-      "file": "sections/h25-advanced-linux-internals-storage.json"
-    },
-    {
-      "id": "w1",
-      "name": "Git",
-      "domain": "git",
-      "count": 66,
-      "file": "sections/w1-git.json"
-    },
-    {
-      "id": "h32",
-      "name": "Git internals",
-      "domain": "git",
-      "count": 49,
-      "file": "sections/h32-git-internals.json"
-    },
-    {
-      "id": "h33",
-      "name": "Branching, rebase & conflicts",
-      "domain": "git",
-      "count": 50,
-      "file": "sections/h33-branching-rebase-conflicts.json"
-    },
-    {
-      "id": "h34",
-      "name": "GitOps & enterprise Git",
-      "domain": "git",
-      "count": 50,
-      "file": "sections/h34-gitops-enterprise-git.json"
-    },
-    {
-      "id": "k1",
-      "name": "Docker basics",
-      "domain": "docker",
-      "count": 97,
-      "file": "sections/k1-docker.json"
-    },
-    {
-      "id": "h17",
-      "name": "Docker, OCI & runtimes",
-      "domain": "docker",
-      "count": 60,
-      "file": "sections/h17-docker-oci-runtimes.json"
-    },
-    {
-      "id": "t14",
-      "name": "Docker gotchas",
-      "domain": "docker",
-      "count": 15,
-      "file": "sections/t14-docker-gotchas.json"
-    },
-    {
-      "id": "k2",
-      "name": "Docker Compose",
-      "domain": "compose",
-      "count": 79,
-      "file": "sections/k2-docker-compose.json"
-    },
-    {
-      "id": "t15",
-      "name": "Docker Compose gotchas",
-      "domain": "compose",
-      "count": 7,
-      "file": "sections/t15-compose-gotchas.json"
-    },
-    {
-      "id": "k3",
-      "name": "Docker Swarm",
-      "domain": "swarm",
-      "count": 95,
-      "file": "sections/k3-docker-swarm.json"
-    },
-    {
-      "id": "t16",
-      "name": "Docker Swarm gotchas",
-      "domain": "swarm",
-      "count": 9,
-      "file": "sections/t16-swarm-gotchas.json"
+      "count": 8,
+      "file": "sections/v13-network-troubleshooting.json"
     },
     {
       "id": "i1",

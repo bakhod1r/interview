@@ -1,0 +1,153 @@
+{
+  "id": "v12",
+  "name": "Kernel & internals",
+  "domain": "linux",
+  "topics": [
+    "Kernel"
+  ],
+  "questions": [
+    {
+      "id": 30559,
+      "code": "LX5",
+      "level": "J",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "`/proc` katalogi nima?",
+      "explanation": "`ps`, `top`, `free` ham ma'lumotni /proc'dan o'qiydi. /proc/<pid>/fd — ochiq fayllar, /proc/<pid>/limits — ulimit'lar, /proc/<pid>/status — VmRSS va h.k. /sys — qurilmalar va cgroups uchun shunga o'xshash."
+    },
+    {
+      "id": 30663,
+      "code": "LX29",
+      "level": "J",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Linux kernel nima va user space'dan farqi?",
+      "explanation": "Ajratish CPU darajasida (ring 0 va ring 3). Ilova xatosi faqat o'zini o'ldiradi, kernel xatosi — butun tizimni (kernel panic). 'Linux' so'zi aslida faqat kernel; to'liq OS — kernel + GNU vositalar + distributiv (Ubuntu, RHEL, Alpine)."
+    },
+    {
+      "id": 30664,
+      "code": "LX30",
+      "level": "J",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "System call nima? Misol keltiring.",
+      "explanation": "Odatda to'g'ridan-to'g'ri emas, libc orqali chaqiriladi (printf -> write). Syscall — kontekst almashuvi, arzon emas; shuning uchun bufferlash (bufio), batching, io_uring/epoll kabi mexanizmlar. `strace -c ./app` — syscall statistikasi."
+    },
+    {
+      "id": 30665,
+      "code": "LX31",
+      "level": "M",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Monolitik va mikrokernel farqi? Linux qaysi biri?",
+      "explanation": "Mikrokernel misollari: MINIX, QNX, seL4. Linus–Tanenbaum bahsi (1992) mashhur. Linux'da modular dizayn: `lsmod`, `modprobe`, `/lib/modules/$(uname -r)`."
+    },
+    {
+      "id": 30666,
+      "code": "LX32",
+      "level": "M",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Kernel modul nima va qanday boshqariladi?",
+      "explanation": "Modul kernel huquqi bilan ishlaydi — imzolanmagan modul (Secure Boot) xavfli. Blacklist: /etc/modprobe.d/*.conf. `uname -r` — joriy kernel versiyasi; modullar aynan shu versiyaga mos bo'lishi kerak (DKMS avtomatik qayta yig'adi)."
+    },
+    {
+      "id": 30667,
+      "code": "LX33",
+      "level": "M",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Linux scheduler (CFS/EEVDF) va `nice` qiymati nima?",
+      "explanation": "Oddiy foydalanuvchi faqat nice'ni oshira oladi (ustunlikni kamaytirish). Real-time siyosatlar: SCHED_FIFO, SCHED_RR (`chrt`). I/O ustunligi alohida: `ionice`. Konteynerlarda cgroup cpu.weight shu mexanizmga ulanadi."
+    },
+    {
+      "id": 30668,
+      "code": "LX34",
+      "level": "M",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Virtual xotira va page fault nima?",
+      "explanation": "Noto'g'ri manzilga murojaat esa — segfault (SIGSEGV). Sahifa odatda 4KB; Huge Pages (2MB) TLB miss'ni kamaytiradi (DB'lar uchun), THP ba'zan latency spike beradi. `ps -o min_flt,maj_flt`, `/usr/bin/time -v`."
+    },
+    {
+      "id": 30680,
+      "code": "LX46",
+      "level": "M",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Unix domain socket va TCP socket farqi?",
+      "explanation": "Misollar: /var/run/docker.sock (unga kirish = host'da root!), PostgreSQL /var/run/postgresql/.s.PGSQL.5432. Konteynerlar o'rtasida sidecar bilan ham ishlatiladi. `ss -xl` — ro'yxat."
+    },
+    {
+      "id": 30669,
+      "code": "LX35",
+      "level": "S",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Kernel panic va kernel oops farqi?",
+      "explanation": "Tahlil: kdump/kexec bilan crash dump yig'ish, `crash` vositasi. Production'da `kernel.panic_on_oops=1` — beqaror holatda ishlashdan ko'ra reboot yaxshiroq. Bulutda serial console loglari muhim."
+    },
+    {
+      "id": 30670,
+      "code": "LX36",
+      "level": "S",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "eBPF nima va nega DevOps'da mashhur?",
+      "explanation": "Vositalar: bcc (execsnoop, opensnoop, biolatency, tcpretrans), bpftrace bir qatorli skriptlar. strace'dan farqli — production'da xavfsiz. Kubernetes'da kube-proxy o'rnini (Cilium) iptables'siz bosadi."
+    },
+    {
+      "id": 30577,
+      "code": "LX23",
+      "level": "S",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Konteyner Linux'da qanday izolyatsiya qilinadi?",
+      "explanation": "Konteynerlar bitta yadroni bo'lishadi — yadro zaifligi hamma konteynerga ta'sir qiladi (shuning uchun gVisor, Kata, Firecracker). Root konteyner ichida hostda ham root (user namespace ishlatilmasa) — rootless va runAsNonRoot shuning uchun muhim."
+    },
+    {
+      "id": 30578,
+      "code": "LX24",
+      "level": "S",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Konteynerda Go/Java ilova CPU limiti bilan sekin ishlayapti, CPU esa limitgacha yetmayapti. Nima bo'lishi mumkin?",
+      "explanation": "Tekshirish: cgroup'dagi cpu.stat (nr_throttled, throttled_usec). Yechim: GOMAXPROCS'ni limitga moslash (Go 1.25+ avtomatik, oldin automaxprocs), limitni oshirish yoki CPU limitini olib tashlab faqat request qo'yish."
+    },
+    {
+      "id": 30582,
+      "code": "LX28",
+      "level": "St",
+      "type": "card",
+      "topic": "Kernel",
+      "domain": "linux",
+      "section": "v12",
+      "question": "Linux kernel parametrlarini (sysctl) yuqori yuklangan servis uchun qanday sozlaysan?",
+      "explanation": "Intervyuda kalit: 'tuning retseptlari'ni ko'r-ko'rona ko'chirmaslik — har parametr qaysi simptomni yechishini bilish va metrika bilan isbotlash."
+    }
+  ]
+}

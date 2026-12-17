@@ -15298,6 +15298,159 @@
       ]
     },
     {
+      "id": "v12",
+      "name": "Kernel & internals",
+      "domain": "linux",
+      "topics": [
+        "Kernel"
+      ],
+      "questions": [
+        {
+          "id": 30559,
+          "code": "LX5",
+          "level": "J",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "`/proc` katalogi nima?",
+          "explanation": "`ps`, `top`, `free` ham ma'lumotni /proc'dan o'qiydi. /proc/<pid>/fd — ochiq fayllar, /proc/<pid>/limits — ulimit'lar, /proc/<pid>/status — VmRSS va h.k. /sys — qurilmalar va cgroups uchun shunga o'xshash."
+        },
+        {
+          "id": 30663,
+          "code": "LX29",
+          "level": "J",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Linux kernel nima va user space'dan farqi?",
+          "explanation": "Ajratish CPU darajasida (ring 0 va ring 3). Ilova xatosi faqat o'zini o'ldiradi, kernel xatosi — butun tizimni (kernel panic). 'Linux' so'zi aslida faqat kernel; to'liq OS — kernel + GNU vositalar + distributiv (Ubuntu, RHEL, Alpine)."
+        },
+        {
+          "id": 30664,
+          "code": "LX30",
+          "level": "J",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "System call nima? Misol keltiring.",
+          "explanation": "Odatda to'g'ridan-to'g'ri emas, libc orqali chaqiriladi (printf -> write). Syscall — kontekst almashuvi, arzon emas; shuning uchun bufferlash (bufio), batching, io_uring/epoll kabi mexanizmlar. `strace -c ./app` — syscall statistikasi."
+        },
+        {
+          "id": 30665,
+          "code": "LX31",
+          "level": "M",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Monolitik va mikrokernel farqi? Linux qaysi biri?",
+          "explanation": "Mikrokernel misollari: MINIX, QNX, seL4. Linus–Tanenbaum bahsi (1992) mashhur. Linux'da modular dizayn: `lsmod`, `modprobe`, `/lib/modules/$(uname -r)`."
+        },
+        {
+          "id": 30666,
+          "code": "LX32",
+          "level": "M",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Kernel modul nima va qanday boshqariladi?",
+          "explanation": "Modul kernel huquqi bilan ishlaydi — imzolanmagan modul (Secure Boot) xavfli. Blacklist: /etc/modprobe.d/*.conf. `uname -r` — joriy kernel versiyasi; modullar aynan shu versiyaga mos bo'lishi kerak (DKMS avtomatik qayta yig'adi)."
+        },
+        {
+          "id": 30667,
+          "code": "LX33",
+          "level": "M",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Linux scheduler (CFS/EEVDF) va `nice` qiymati nima?",
+          "explanation": "Oddiy foydalanuvchi faqat nice'ni oshira oladi (ustunlikni kamaytirish). Real-time siyosatlar: SCHED_FIFO, SCHED_RR (`chrt`). I/O ustunligi alohida: `ionice`. Konteynerlarda cgroup cpu.weight shu mexanizmga ulanadi."
+        },
+        {
+          "id": 30668,
+          "code": "LX34",
+          "level": "M",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Virtual xotira va page fault nima?",
+          "explanation": "Noto'g'ri manzilga murojaat esa — segfault (SIGSEGV). Sahifa odatda 4KB; Huge Pages (2MB) TLB miss'ni kamaytiradi (DB'lar uchun), THP ba'zan latency spike beradi. `ps -o min_flt,maj_flt`, `/usr/bin/time -v`."
+        },
+        {
+          "id": 30680,
+          "code": "LX46",
+          "level": "M",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Unix domain socket va TCP socket farqi?",
+          "explanation": "Misollar: /var/run/docker.sock (unga kirish = host'da root!), PostgreSQL /var/run/postgresql/.s.PGSQL.5432. Konteynerlar o'rtasida sidecar bilan ham ishlatiladi. `ss -xl` — ro'yxat."
+        },
+        {
+          "id": 30669,
+          "code": "LX35",
+          "level": "S",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Kernel panic va kernel oops farqi?",
+          "explanation": "Tahlil: kdump/kexec bilan crash dump yig'ish, `crash` vositasi. Production'da `kernel.panic_on_oops=1` — beqaror holatda ishlashdan ko'ra reboot yaxshiroq. Bulutda serial console loglari muhim."
+        },
+        {
+          "id": 30670,
+          "code": "LX36",
+          "level": "S",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "eBPF nima va nega DevOps'da mashhur?",
+          "explanation": "Vositalar: bcc (execsnoop, opensnoop, biolatency, tcpretrans), bpftrace bir qatorli skriptlar. strace'dan farqli — production'da xavfsiz. Kubernetes'da kube-proxy o'rnini (Cilium) iptables'siz bosadi."
+        },
+        {
+          "id": 30577,
+          "code": "LX23",
+          "level": "S",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Konteyner Linux'da qanday izolyatsiya qilinadi?",
+          "explanation": "Konteynerlar bitta yadroni bo'lishadi — yadro zaifligi hamma konteynerga ta'sir qiladi (shuning uchun gVisor, Kata, Firecracker). Root konteyner ichida hostda ham root (user namespace ishlatilmasa) — rootless va runAsNonRoot shuning uchun muhim."
+        },
+        {
+          "id": 30578,
+          "code": "LX24",
+          "level": "S",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Konteynerda Go/Java ilova CPU limiti bilan sekin ishlayapti, CPU esa limitgacha yetmayapti. Nima bo'lishi mumkin?",
+          "explanation": "Tekshirish: cgroup'dagi cpu.stat (nr_throttled, throttled_usec). Yechim: GOMAXPROCS'ni limitga moslash (Go 1.25+ avtomatik, oldin automaxprocs), limitni oshirish yoki CPU limitini olib tashlab faqat request qo'yish."
+        },
+        {
+          "id": 30582,
+          "code": "LX28",
+          "level": "St",
+          "type": "card",
+          "topic": "Kernel",
+          "domain": "linux",
+          "section": "v12",
+          "question": "Linux kernel parametrlarini (sysctl) yuqori yuklangan servis uchun qanday sozlaysan?",
+          "explanation": "Intervyuda kalit: 'tuning retseptlari'ni ko'r-ko'rona ko'chirmaslik — har parametr qaysi simptomni yechishini bilish va metrika bilan isbotlash."
+        }
+      ]
+    },
+    {
       "id": "v6",
       "name": "Shell",
       "domain": "linux",
@@ -15427,72 +15580,37 @@
           "explanation": "`for x in list`, `for ((i=0;i<n;i++))`, `while cond`. Fayl o'qish: `while IFS= read -r line; do ...; done < file` — `for line in $(cat f)` emas."
         },
         {
-          "id": 30579,
-          "code": "LX25",
-          "level": "M",
+          "id": 30557,
+          "code": "LX3",
+          "level": "J",
           "type": "card",
           "topic": "Shell",
           "domain": "linux",
           "section": "v6",
-          "question": "Bu bash skriptda qanday xavf bor?",
-          "snippet": "#!/bin/bash\ncd $DEPLOY_DIR\nrm -rf *\ncp -r build/* .",
-          "explanation": "`set -e` — xatoda to'xtash, `-u` — aniqlanmagan o'zgaruvchi xato, `-o pipefail` — pipe'dagi har qanday xato. Qo'shtirnoqsiz o'zgaruvchi bo'shliq va glob bilan bo'linadi. ShellCheck bu xatolarning ko'pini topadi. Mashhur misol: Steam'ning `rm -rf \"$STEAMROOT/\"*` bug'i."
+          "question": "`>` , `>>` va `2>&1` nima qiladi?",
+          "explanation": "Tartib muhim: `cmd > out.log 2>&1` ikkalasini faylga yozadi, `cmd 2>&1 > out.log` esa stderr'ni ekranda qoldiradi (u stdout'ning ESKI manziliga ko'chirildi). Bash'da qisqasi: `&> out.log`."
         },
         {
-          "id": 30673,
-          "code": "LX39",
-          "level": "M",
+          "id": 30671,
+          "code": "LX37",
+          "level": "J",
           "type": "card",
           "topic": "Shell",
           "domain": "linux",
           "section": "v6",
-          "question": ".bashrc va .bash_profile qachon o'qiladi?",
-          "explanation": "Cron va skriptlar (non-interactive) ikkalasini ham o'qimaydi — 'terminalda ishlaydi, cron'da ishlamaydi' muammosining sababi (PATH, env). Yechim: skriptda to'liq yo'l va kerakli env'ni aniq berish."
+          "question": "sh, bash, zsh, fish farqi?",
+          "explanation": "Skript uchun: portable kerak bo'lsa `#!/bin/sh` va faqat POSIX sintaksis; bash xususiyatlari ishlatilsa `#!/usr/bin/env bash`. Alpine konteynerida bash yo'q (busybox ash) — bash skript ishlamaydi. `echo $0` / `echo $SHELL` — joriy shell."
         },
         {
-          "id": 30674,
-          "code": "LX40",
-          "level": "M",
+          "id": 30672,
+          "code": "LX38",
+          "level": "J",
           "type": "card",
           "topic": "Shell",
           "domain": "linux",
           "section": "v6",
-          "question": "Natija nima?",
-          "snippet": "x=5\necho '$x'\necho \"$x\"\necho $(echo hi)\necho `date +%Y`",
-          "explanation": "`$()` backtick'dan afzal: ichma-ich yozish oson va o'qilishi aniq. Qo'shtirnoqsiz `$x` word splitting va glob'ga uchraydi — fayl nomida bo'shliq bo'lsa skript buziladi. Qoida: har doim \"$var\"."
-        },
-        {
-          "id": 30675,
-          "code": "LX41",
-          "level": "M",
-          "type": "card",
-          "topic": "Shell",
-          "domain": "linux",
-          "section": "v6",
-          "question": "Exit code: `$?` nima va 0, 1, 127, 130, 137 nimani bildiradi?",
-          "explanation": "128+N — N-signal bilan o'ldirilgan. 126 — bajarish huquqi yo'q, 139 — SIGSEGV (128+11), 143 — SIGTERM. `&&` / `||` exit code'ga qarab zanjir qiladi. Pipe'da $? — oxirgi buyruqniki; hammasi: ${PIPESTATUS[@]} yoki set -o pipefail."
-        },
-        {
-          "id": 30676,
-          "code": "LX42",
-          "level": "M",
-          "type": "card",
-          "topic": "Shell",
-          "domain": "linux",
-          "section": "v6",
-          "question": "`source script.sh` va `./script.sh` farqi?",
-          "explanation": "Shuning uchun `.env` fayllar va virtualenv `activate` source qilinadi. `bash script.sh` — +x kerak emas, shebang e'tiborga olinmaydi."
-        },
-        {
-          "id": 30691,
-          "code": "LX57",
-          "level": "M",
-          "type": "card",
-          "topic": "Shell",
-          "domain": "linux",
-          "section": "v6",
-          "question": "Dastur qayerdan topiladi: `PATH` va `which`/`type`?",
-          "explanation": "Xavfsizlik: PATH'ga `.` qo'shmang — joriy katalogdagi zararli `ls` ishga tushishi mumkin. Cron'da PATH qisqa (/usr/bin:/bin) — to'liq yo'l ishlating. Kutubxonalar uchun o'xshash: ldconfig, LD_LIBRARY_PATH, `ldd binary`."
+          "question": "Environment variable va shell variable farqi?",
+          "explanation": "`VAR=x cmd` — faqat shu buyruq uchun env. Child o'zgartirsa ham parent'ga qaytmaydi. Doimiy qilish: ~/.bashrc (interaktiv), ~/.profile (login), /etc/environment. `env`, `printenv` — ko'rish. `/proc/<pid>/environ` — ishlab turgan jarayon env'i."
         },
         {
           "id": 31220,
@@ -15605,26 +15723,83 @@
           "explanation": "`$(( a + b ))` — butun son, tez, builtin. `expr` — eski, tashqi. Kasr son — `bc` yoki `awk`."
         },
         {
-          "id": 33482,
-          "code": "SH01",
+          "id": 30673,
+          "code": "LX39",
           "level": "M",
           "type": "card",
           "topic": "Shell",
           "domain": "linux",
           "section": "v6",
-          "question": "YAML'ni CLI'da qanday o'zgartirasiz? `yq` va `sed` bilan YAML tahrirlash nega xavfli?",
-          "explanation": "YAML — tuzilmali format: sed qator bo'yicha ishlaydi, indent/kalit takrorini bilmaydi va noto'g'ri joyni o'zgartiradi. yq (mikefarah) YAML'ni parse qilib yo'l bo'yicha o'zgartiradi — CI'da image tag yangilash uchun standart."
+          "question": ".bashrc va .bash_profile qachon o'qiladi?",
+          "explanation": "Cron va skriptlar (non-interactive) ikkalasini ham o'qimaydi — 'terminalda ishlaydi, cron'da ishlamaydi' muammosining sababi (PATH, env). Yechim: skriptda to'liq yo'l va kerakli env'ni aniq berish."
         },
         {
-          "id": 30677,
-          "code": "LX43",
-          "level": "S",
+          "id": 30674,
+          "code": "LX40",
+          "level": "M",
           "type": "card",
           "topic": "Shell",
           "domain": "linux",
           "section": "v6",
-          "question": "Pipe (`|`) qanday ishlaydi?",
-          "explanation": "`yes | head -1` shu sababli tugaydi (SIGPIPE). Named pipe (FIFO): `mkfifo`. `cmd1 | cmd2` da o'zgaruvchiga yozish subshell'da bo'ladi (bash'da `while read` pipe ichida o'zgaruvchi yo'qolishi) — yechim: `< <(cmd)` process substitution yoki `shopt -s lastpipe`."
+          "question": "Natija nima?",
+          "snippet": "x=5\necho '$x'\necho \"$x\"\necho $(echo hi)\necho `date +%Y`",
+          "explanation": "`$()` backtick'dan afzal: ichma-ich yozish oson va o'qilishi aniq. Qo'shtirnoqsiz `$x` word splitting va glob'ga uchraydi — fayl nomida bo'shliq bo'lsa skript buziladi. Qoida: har doim \"$var\"."
+        },
+        {
+          "id": 30675,
+          "code": "LX41",
+          "level": "M",
+          "type": "card",
+          "topic": "Shell",
+          "domain": "linux",
+          "section": "v6",
+          "question": "Exit code: `$?` nima va 0, 1, 127, 130, 137 nimani bildiradi?",
+          "explanation": "128+N — N-signal bilan o'ldirilgan. 126 — bajarish huquqi yo'q, 139 — SIGSEGV (128+11), 143 — SIGTERM. `&&` / `||` exit code'ga qarab zanjir qiladi. Pipe'da $? — oxirgi buyruqniki; hammasi: ${PIPESTATUS[@]} yoki set -o pipefail."
+        },
+        {
+          "id": 30676,
+          "code": "LX42",
+          "level": "M",
+          "type": "card",
+          "topic": "Shell",
+          "domain": "linux",
+          "section": "v6",
+          "question": "`source script.sh` va `./script.sh` farqi?",
+          "explanation": "Shuning uchun `.env` fayllar va virtualenv `activate` source qilinadi. `bash script.sh` — +x kerak emas, shebang e'tiborga olinmaydi."
+        },
+        {
+          "id": 30579,
+          "code": "LX25",
+          "level": "M",
+          "type": "card",
+          "topic": "Shell",
+          "domain": "linux",
+          "section": "v6",
+          "question": "Bu bash skriptda qanday xavf bor?",
+          "snippet": "#!/bin/bash\ncd $DEPLOY_DIR\nrm -rf *\ncp -r build/* .",
+          "explanation": "`set -e` — xatoda to'xtash, `-u` — aniqlanmagan o'zgaruvchi xato, `-o pipefail` — pipe'dagi har qanday xato. Qo'shtirnoqsiz o'zgaruvchi bo'shliq va glob bilan bo'linadi. ShellCheck bu xatolarning ko'pini topadi. Mashhur misol: Steam'ning `rm -rf \"$STEAMROOT/\"*` bug'i."
+        },
+        {
+          "id": 30691,
+          "code": "LX57",
+          "level": "M",
+          "type": "card",
+          "topic": "Shell",
+          "domain": "linux",
+          "section": "v6",
+          "question": "Dastur qayerdan topiladi: `PATH` va `which`/`type`?",
+          "explanation": "Xavfsizlik: PATH'ga `.` qo'shmang — joriy katalogdagi zararli `ls` ishga tushishi mumkin. Cron'da PATH qisqa (/usr/bin:/bin) — to'liq yo'l ishlating. Kutubxonalar uchun o'xshash: ldconfig, LD_LIBRARY_PATH, `ldd binary`."
+        },
+        {
+          "id": 30692,
+          "code": "LX58",
+          "level": "M",
+          "type": "card",
+          "topic": "Shell",
+          "domain": "linux",
+          "section": "v6",
+          "question": "`ls -l /etc/passwd` buyrug'ini bajarganda nima sodir bo'ladi (shell'dan kernelgacha)?",
+          "explanation": "Bu savol kernel, shell, fayl tizimi va jarayon tushunchalarini bitta zanjirda tekshiradi. `strace ls -l /etc/passwd` bilan o'zingiz ko'rib chiqing."
         },
         {
           "id": 31225,
@@ -15680,6 +15855,17 @@
           "section": "v6",
           "question": "Parallel ish va concurrency shell'da: `&`, `wait`, `xargs -P`, `flock`?",
           "explanation": "`cmd &` fon, `wait` — hammasini kutish (`wait -n` — birinchisini). Cheklangan parallellik — `xargs -P N` yoki GNU `parallel`. Bir vaqtda ikki nusxa ishlamasligi — `flock`."
+        },
+        {
+          "id": 30677,
+          "code": "LX43",
+          "level": "S",
+          "type": "card",
+          "topic": "Shell",
+          "domain": "linux",
+          "section": "v6",
+          "question": "Pipe (`|`) qanday ishlaydi?",
+          "explanation": "`yes | head -1` shu sababli tugaydi (SIGPIPE). Named pipe (FIFO): `mkfifo`. `cmd1 | cmd2` da o'zgaruvchiga yozish subshell'da bo'ladi (bash'da `while read` pipe ichida o'zgaruvchi yo'qolishi) — yechim: `< <(cmd)` process substitution yoki `shopt -s lastpipe`."
         }
       ]
     },
@@ -16153,6 +16339,28 @@
           "explanation": "find — real vaqtda FS'ni aylanadi (sekin, aniq). locate — tayyor DB'dan (tez, `updatedb`gacha eskirgan). which/type — PATH'dagi buyruq. whereis — binary, man, source."
         },
         {
+          "id": 31280,
+          "code": "LZ06",
+          "level": "J",
+          "type": "card",
+          "topic": "Find & archives",
+          "domain": "linux",
+          "section": "v10",
+          "question": "`tar` bilan arxiv yaratish, ko'rish, ochish. `c`, `x`, `t`, `z`, `J`, `f` nima?",
+          "explanation": "`c` create, `x` extract, `t` list, `f` fayl nomi, `v` verbose, `z` gzip, `j` bzip2, `J` xz, `--zstd`. `-C` — boshqa katalogga ochish."
+        },
+        {
+          "id": 30580,
+          "code": "LX26",
+          "level": "J",
+          "type": "card",
+          "topic": "Find & archives",
+          "domain": "linux",
+          "section": "v10",
+          "question": "Log fayldan eng ko'p uchragan 10 ta IP'ni qanday chiqarasan?",
+          "explanation": "uniq faqat ketma-ket takrorlarni sanaydi — oldin sort shart. Katta fayllarda `sort -S 50% --parallel` yoki awk'da assotsiativ massiv: `awk '{c[$1]++} END {for (i in c) print c[i], i}' | sort -rn | head`. Real vaqtda: `tail -F`."
+        },
+        {
           "id": 31277,
           "code": "LZ03",
           "level": "M",
@@ -16184,17 +16392,6 @@
           "section": "v10",
           "question": "`find | xargs` da bo'shliqli fayl nomi muammosi va `-print0 | xargs -0` yechimi?",
           "explanation": "xargs default bo'shliq/yangi qator bo'yicha bo'ladi — `my file.txt` ikki argumentga aylanadi, noto'g'ri faylga amal qilinadi. Yechim: NUL ajratuvchi."
-        },
-        {
-          "id": 31280,
-          "code": "LZ06",
-          "level": "J",
-          "type": "card",
-          "topic": "Find & archives",
-          "domain": "linux",
-          "section": "v10",
-          "question": "`tar` bilan arxiv yaratish, ko'rish, ochish. `c`, `x`, `t`, `z`, `J`, `f` nima?",
-          "explanation": "`c` create, `x` extract, `t` list, `f` fayl nomi, `v` verbose, `z` gzip, `j` bzip2, `J` xz, `--zstd`. `-C` — boshqa katalogga ochish."
         },
         {
           "id": 31281,
@@ -16349,6 +16546,358 @@
           "section": "v10",
           "question": "Katta `.gz` log'ni tez tahlil qilish: `zcat` sekin bo'lsa nima qilasiz?",
           "explanation": "`gzip` ochish bitta yadroda ishlaydi. Tezlashtirish: `pigz -dc` (parallel), bir nechta faylni `xargs -P` bilan parallel, `LC_ALL=C grep`, kerakli qismini erta filtrlash; yangi loglar uchun `zstd` (ochish ancha tez)."
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "name": "Linux filesystems",
+      "domain": "linux",
+      "topics": [
+        "Filesystems"
+      ],
+      "questions": [
+        {
+          "id": 31103,
+          "code": "LF01",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Linux katalog ierarxiyasi (FHS): /etc, /var, /usr, /opt, /tmp nima uchun?",
+          "explanation": "/etc — config, /var — o'zgaruvchan ma'lumot (log, db), /usr — o'rnatilgan dastur, /opt — 3rd party, /tmp — vaqtinchalik."
+        },
+        {
+          "id": 31104,
+          "code": "LF02",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "mount va /etc/fstab nima? Nega UUID ishlatiladi?",
+          "explanation": "mount — qurilmani dir'ga ulaydi. fstab — boot'da avtomatik. /dev/sdX nomi o'zgarishi mumkin, UUID o'zgarmaydi."
+        },
+        {
+          "id": 31105,
+          "code": "LF03",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "df va du farqi nima?",
+          "explanation": "df — FS darajasida bo'sh/band joy. du — fayl/dir hajmini yig'adi."
+        },
+        {
+          "id": 30541,
+          "code": "DO7",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Serverda disk to'lib qoldi. Birinchi qaysi buyruqlar?",
+          "explanation": "Klassik tuzoq: log fayl o'chirilgan, lekin jarayon uni hali ochiq ushlab turibdi — joy bo'shamaydi. `lsof +L1` bilan topiladi; jarayonni qayta ishga tushirish yoki `> file` bilan truncate qilish kerak. Oldini olish: logrotate, alert 80%da."
+        },
+        {
+          "id": 30556,
+          "code": "LX2",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Hard link va symbolic link farqi?",
+          "explanation": "Ma'lumot inode'da, nom esa katalog yozuvi. Inode link count 0 bo'lib, hech bir jarayon ochib turmaganda disk joyi bo'shaydi. `ls -li` inode raqamini ko'rsatadi."
+        },
+        {
+          "id": 30678,
+          "code": "LX44",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Linux'da fayl turlari qanday va `ls -l` ning birinchi belgisi nimani bildiradi?",
+          "explanation": "'Hamma narsa fayl' — /dev/sda (b), /dev/null va /dev/tty (c), /run/docker.sock (s). Linux kengaytmaga qaramaydi: turni `file` buyrug'i ichki magic bayt bo'yicha aniqlaydi. `stat` — batafsil ma'lumot."
+        },
+        {
+          "id": 30679,
+          "code": "LX45",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "/dev/null, /dev/zero, /dev/urandom nima?",
+          "explanation": "Misollar: `cmd > /dev/null 2>&1` — chiqishni o'chirish; `dd if=/dev/zero of=file bs=1M count=100` — 100MB fayl; `head -c 32 /dev/urandom | base64` — token. Zamonaviy Linux'da /dev/random ham bloklanmaydi (5.6+)."
+        },
+        {
+          "id": 30682,
+          "code": "LX48",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Linux'dagi asosiy fayl tizimi turlari?",
+          "explanation": "Aniqlash: `df -T`, `lsblk -f`, `findmnt`. Tanlov: DB serverlar uchun ko'pincha XFS yoki ext4; snapshot kerak bo'lsa Btrfs/ZFS yoki LVM snapshot. XFS'ni kichraytirib bo'lmaydi (faqat kengaytirish)."
+        },
+        {
+          "id": 30688,
+          "code": "LX54",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Linux katalog tuzilmasi (FHS): /etc, /var, /usr, /opt, /home nima uchun?",
+          "explanation": "FHS — Filesystem Hierarchy Standard. Amaliy natija: /var alohida bo'limda bo'lsa log to'lib ketishi root fayl tizimini to'ldirmaydi. Konteyner image'da /usr immutable, holat /var yoki volume'da."
+        },
+        {
+          "id": 30689,
+          "code": "LX55",
+          "level": "J",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "/bin, /sbin, /lib, /boot, /tmp, /mnt, /media nima saqlaydi?",
+          "explanation": "Zamonaviy distributivlarda 'usrmerge': /bin -> /usr/bin, /lib -> /usr/lib symlink. /boot to'lib qolsa (eski kernellar) yangilanish buziladi — `apt autoremove`."
+        },
+        {
+          "id": 31106,
+          "code": "LF04",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "ext4, XFS va Btrfs farqi; qachon qaysi?",
+          "explanation": "ext4 — universal, shrink mumkin. XFS — katta fayl, parallel IO, shrink yo'q (RHEL default). Btrfs — CoW, snapshot, checksum."
+        },
+        {
+          "id": 31107,
+          "code": "LF05",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Disk to'liq emas (df), lekin 'No space left on device'. Sabab?",
+          "explanation": "Inode tugagan (ko'p kichik fayl), reserved blocks, yoki o'chirilgan lekin ochiq fayl boshqa holat. df -i tekshir."
+        },
+        {
+          "id": 31108,
+          "code": "LF06",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "O'chirilgan fayl joyni bo'shatmayapti. Nega va qanday hal qilinadi?",
+          "explanation": "Process faylni ochiq ushlab turibdi; inode link soni 0 lekin fd bor. lsof +L1, process restart yoki fd'ni truncate."
+        },
+        {
+          "id": 31109,
+          "code": "LF07",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Journaling nima va ext4 data=ordered rejimi nimani kafolatlaydi?",
+          "explanation": "Metadata o'zgarishi avval jurnalga yoziladi — crash'dan keyin FS izchil. ordered: data metadata'dan oldin diskka tushadi."
+        },
+        {
+          "id": 31110,
+          "code": "LF08",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "tmpfs, procfs, sysfs nima?",
+          "explanation": "tmpfs — RAM'dagi FS. procfs (/proc) — process va kernel holati. sysfs (/sys) — qurilma va driver parametrlari."
+        },
+        {
+          "id": 31111,
+          "code": "LF09",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Foydali mount opsiyalari: noatime, noexec, nosuid, nodev, ro.",
+          "explanation": "noatime — o'qishda atime yozilmaydi (IO kamayadi). noexec/nosuid/nodev — /tmp kabi joylarda xavfsizlik."
+        },
+        {
+          "id": 30683,
+          "code": "LX49",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Journaling fayl tizimi nima beradi?",
+          "explanation": "Jurnal fayl tizimi izchilligini kafolatlaydi, ilova ma'lumotini emas — ilova baribir fsync qilishi kerak. Btrfs/ZFS jurnal o'rniga copy-on-write ishlatadi (eski blok ustidan yozilmaydi)."
+        },
+        {
+          "id": 30684,
+          "code": "LX50",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "tmpfs nima va qayerda ishlatiladi?",
+          "explanation": "tmpfs'ga yozilgan ma'lumot xotira hisoblanadi — konteynerda cgroup memory limitiga kiradi (kutilmagan OOM sababi). Hajm cheklovi: `mount -t tmpfs -o size=512M tmpfs /mnt/x`."
+        },
+        {
+          "id": 30686,
+          "code": "LX52",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "`mount` va `/etc/fstab` nima?",
+          "explanation": "fstab'da /dev/sdb o'rniga UUID ishlating — qurilma nomi boot'lar orasida o'zgarishi mumkin. Tarmoq disklari uchun `nofail`, `_netdev` — aks holda disk ulanmasa server boot bo'lmaydi. Tekshirish: `mount -a` (reboot'dan oldin!). Xavfsizlik opsiyalari: noexec, nosuid, nodev."
+        },
+        {
+          "id": 30690,
+          "code": "LX56",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "/var/log, /var/lib, /var/run (/run), /var/cache farqi?",
+          "explanation": "Docker ma'lumoti /var/lib/docker da — disk to'lishining mashhur sababi (`docker system df`, `docker system prune`). Backup rejasi: /etc va /var/lib (servisga xos), /var/cache emas."
+        },
+        {
+          "id": 30707,
+          "code": "LX60",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Hard link va soft (symbolic) link'ni chuqur solishtiring: `ln` va `ln -s` qanday ishlaydi, qachon qaysi biri, va 'log faylni o'chirdim, lekin disk bo'shamadi' holati bunga qanday bog'liq?",
+          "explanation": "Tekshirish: `ls -li` (inode raqami va link count), `stat`, `find -samefile`, `find -xtype l` (osilgan symlink'lar). `cp` default symlink'ni kuzatadi, `cp -P`/`-a` saqlaydi. Docker COPY va tar ham symlink'ni turlicha qayta ishlaydi — build'dagi 'fayl topilmadi' xatolarining tez-tez sababi."
+        },
+        {
+          "id": 30568,
+          "code": "LX14",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Disk to'la, `du` esa kam joy ko'rsatyapti. Nega?",
+          "snippet": "$ df -h /\n/dev/sda1  50G  50G  0  100% /\n$ du -sh / 2>/dev/null\n12G  /",
+          "explanation": "Klassik holat: `rm app.log` qilingan, ilova esa unga yozishda davom etyapti. Boshqa sabablar: mount qilingan katalog ostiga 'yashiringan' fayllar (mount'dan oldin yozilgan), ext4 root uchun zaxira bloklar (5%). logrotate'da copytruncate yoki ilovaga signal (reopen) kerak."
+        },
+        {
+          "id": 30569,
+          "code": "LX15",
+          "level": "M",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "`No space left on device`, lekin `df -h` 40% bo'sh ko'rsatyapti. Sabab?",
+          "explanation": "Inode soni ext4'da format vaqtida belgilanadi. Topish: `find / -xdev -type f | cut -d/ -f2-3 | sort | uniq -c | sort -n | tail`. XFS inode'larni dinamik ajratadi."
+        },
+        {
+          "id": 31112,
+          "code": "LF10",
+          "level": "S",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "fsync, page cache va 'yozildi' degan nima? Ma'lumot qachon yo'qolishi mumkin?",
+          "explanation": "write() page cache'ga yozadi; diskka keyin. fsync gacha crash = yo'qotish. Yangi faylda dir'ni ham fsync qil."
+        },
+        {
+          "id": 31113,
+          "code": "LF11",
+          "level": "S",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "XFS'ni kichraytirish kerak bo'lsa nima qilasan?",
+          "explanation": "XFS shrink qo'llamaydi. Yangi kichik LV/disk, xfsdump/rsync bilan ko'chirish, mount almashtirish."
+        },
+        {
+          "id": 31114,
+          "code": "LF12",
+          "level": "S",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Copy-on-write FS (Btrfs/ZFS) va DB: qanday muammo bor?",
+          "explanation": "CoW random write'da fragmentatsiya va write amplification beradi. DB uchun nodatacow/chattr +C yoki ZFS recordsize tuning."
+        },
+        {
+          "id": 31115,
+          "code": "LF13",
+          "level": "S",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "FS buzilganda (fsck) qanday tiklash va xavfsizlik qoidalari?",
+          "explanation": "Faqat unmount holatda fsck/xfs_repair. Avval disk image/snapshot. dmesg'da IO xatolarini tekshir."
+        },
+        {
+          "id": 30687,
+          "code": "LX53",
+          "level": "S",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Overlay fayl tizimi (overlayfs) Docker'da qanday ishlatiladi?",
+          "explanation": "Oqibatlar: katta faylni ozgina o'zgartirish ham butun faylni upper qatlamga nusxalaydi; konteyner qatlamiga ko'p yozish sekin — ma'lumot volume'da bo'lishi kerak. Keyingi qatlamda o'chirilgan fayl image hajmidan ketmaydi — build'da bitta RUN ichida tozalash."
+        },
+        {
+          "id": 30693,
+          "code": "LX59",
+          "level": "S",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Inode nima, unda nima saqlanadi va nima saqlanmaydi?",
+          "explanation": "ctime — 'creation time' EMAS, metadata o'zgargan vaqt (change time). Yaratilish vaqti (birth) ext4'da statx orqali mavjud. `noatime` mount opsiyasi o'qishdagi ortiqcha yozishni kamaytiradi."
+        },
+        {
+          "id": 30570,
+          "code": "LX16",
+          "level": "S",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "`fsync` nima uchun kerak va DB'lar uchun nega muhim?",
+          "explanation": "Postgres WAL commit'da fsync qiladi (synchronous_commit). 'fsyncgate' (2018): fsync xatosidan keyin qayta urinish xavfsiz emasligi aniqlandi — Postgres endi panic qiladi. Yangi fayl uchun katalogni ham fsync qilish kerak. Atomik yozish: vaqtinchalik faylga yozish, fsync, rename."
+        },
+        {
+          "id": 31116,
+          "code": "LF14",
+          "level": "St",
+          "type": "card",
+          "topic": "Filesystems",
+          "domain": "linux",
+          "section": "v4",
+          "question": "Ko'p node bitta FS'ga yozishi kerak: NFS, CephFS, object storage — qanday tanlaysan?",
+          "explanation": "NFS — oddiy, bitta server, lock/cache muammolari. CephFS/GlusterFS — taqsimlangan POSIX. Object storage (S3) — eng scalable, POSIX emas."
         }
       ]
     },
@@ -16570,6 +17119,50 @@
           "explanation": "Linear — ketma-ket, striped — parallel (tez, xavfli), raid1 — nusxa."
         },
         {
+          "id": 30715,
+          "code": "LX68",
+          "level": "M",
+          "type": "card",
+          "topic": "LVM",
+          "domain": "linux",
+          "section": "v1",
+          "question": "Diskni downtime'siz almashtirish (extent'larni ko'chirish) buyrug'i?",
+          "explanation": "Tartib: `vgextend` (yangi) -> `pvmove /dev/old` -> `vgreduce vg0 /dev/old` -> `pvremove`."
+        },
+        {
+          "id": 30716,
+          "code": "LX69",
+          "level": "M",
+          "type": "card",
+          "topic": "LVM",
+          "domain": "linux",
+          "section": "v1",
+          "question": "XFS'ni kichraytirish mumkinmi?",
+          "explanation": "ext4 — unmount qilib kichrayadi (`e2fsck` + `resize2fs`). XFS — faqat `xfs_growfs`; kichraytirish: backup + qayta yaratish."
+        },
+        {
+          "id": 30717,
+          "code": "LX70",
+          "level": "M",
+          "type": "card",
+          "topic": "LVM",
+          "domain": "linux",
+          "section": "v1",
+          "question": "Thin pool 100% to'lsa nima bo'ladi?",
+          "explanation": "`lvs` da Data% va Meta% monitoring; `thin_pool_autoextend_threshold` sozlash."
+        },
+        {
+          "id": 30721,
+          "code": "LX74",
+          "level": "M",
+          "type": "card",
+          "topic": "LVM",
+          "domain": "linux",
+          "section": "v1",
+          "question": "Snapshot'dan asl LV'ni qaytarish buyrug'i?",
+          "explanation": "LV band bo'lsa merge keyingi aktivatsiyada (reboot) bajariladi."
+        },
+        {
           "id": 30789,
           "code": "LVM9",
           "level": "S",
@@ -16701,6 +17294,17 @@
           "explanation": "Partition — alohida bo'lim, o'lchamni o'zgartirish qiyin. File — moslashuvchan, zamonaviy kernel'da tezligi deyarli bir xil. Cloud VM'da odatda file."
         },
         {
+          "id": 31237,
+          "code": "LW10",
+          "level": "J",
+          "type": "card",
+          "topic": "Swap & quotas",
+          "domain": "linux",
+          "section": "v7",
+          "question": "Disk quota nima va nega kerak?",
+          "explanation": "User/group (yoki project) uchun FS'da joy va inode limiti. Bitta user butun diskni to'ldirmasligi uchun — shared host, /home, multi-tenant."
+        },
+        {
           "id": 31231,
           "code": "LW04",
           "level": "M",
@@ -16745,39 +17349,6 @@
           "explanation": "zram — RAM ichida siqilgan block device, swap sifatida (disk yo'q). zswap — disk swap oldidagi siqilgan cache. Ikkalasi IO'ni kamaytiradi, CPU sarflaydi."
         },
         {
-          "id": 31235,
-          "code": "LW08",
-          "level": "S",
-          "type": "card",
-          "topic": "Swap & quotas",
-          "domain": "linux",
-          "section": "v7",
-          "question": "Kubernetes node'da swap: nega tarixan o'chirilgan va hozir holat qanday?",
-          "explanation": "Kubelet swap bilan ishga tushmasdi — memory limit/QoS va eviction hisoblari swap'ni hisobga olmasdi, latency oldindan aytib bo'lmasdi. K8s 1.28+ NodeSwap (LimitedSwap, cgroup v2), faqat Burstable pod'lar."
-        },
-        {
-          "id": 31236,
-          "code": "LW09",
-          "level": "S",
-          "type": "card",
-          "topic": "Swap & quotas",
-          "domain": "linux",
-          "section": "v7",
-          "question": "Production DB serverda swap: yoqasanmi? Argumentlar.",
-          "explanation": "Kichik swap + past swappiness — tavsiya: OOM kill o'rniga yumshoq bufer, kerakmas page'lar chiqadi. Katta swap — thrashing, latency. Monitoring: si/so alert."
-        },
-        {
-          "id": 31237,
-          "code": "LW10",
-          "level": "J",
-          "type": "card",
-          "topic": "Swap & quotas",
-          "domain": "linux",
-          "section": "v7",
-          "question": "Disk quota nima va nega kerak?",
-          "explanation": "User/group (yoki project) uchun FS'da joy va inode limiti. Bitta user butun diskni to'ldirmasligi uchun — shared host, /home, multi-tenant."
-        },
-        {
           "id": 31238,
           "code": "LW11",
           "level": "M",
@@ -16809,6 +17380,28 @@
           "section": "v7",
           "question": "XFS quota va project quota nima? ext4'dan farqi?",
           "explanation": "XFS quota mount paytida yoqiladi (`uquota,pquota`), `xfs_quota` bilan boshqariladi, journaled. Project quota — katalog daraxti uchun limit (user'dan qat'i nazar)."
+        },
+        {
+          "id": 31235,
+          "code": "LW08",
+          "level": "S",
+          "type": "card",
+          "topic": "Swap & quotas",
+          "domain": "linux",
+          "section": "v7",
+          "question": "Kubernetes node'da swap: nega tarixan o'chirilgan va hozir holat qanday?",
+          "explanation": "Kubelet swap bilan ishga tushmasdi — memory limit/QoS va eviction hisoblari swap'ni hisobga olmasdi, latency oldindan aytib bo'lmasdi. K8s 1.28+ NodeSwap (LimitedSwap, cgroup v2), faqat Burstable pod'lar."
+        },
+        {
+          "id": 31236,
+          "code": "LW09",
+          "level": "S",
+          "type": "card",
+          "topic": "Swap & quotas",
+          "domain": "linux",
+          "section": "v7",
+          "question": "Production DB serverda swap: yoqasanmi? Argumentlar.",
+          "explanation": "Kichik swap + past swappiness — tavsiya: OOM kill o'rniga yumshoq bufer, kerakmas page'lar chiqadi. Katta swap — thrashing, latency. Monitoring: si/so alert."
         },
         {
           "id": 31241,
@@ -16887,6 +17480,17 @@
           "explanation": "r=4, w=2, x=1; uch raqam: owner, group, others. 755 = rwxr-xr-x, 644 = rw-r--r--."
         },
         {
+          "id": 30555,
+          "code": "LX1",
+          "level": "J",
+          "type": "card",
+          "topic": "Linux users",
+          "domain": "linux",
+          "section": "v2",
+          "question": "`chmod 754 app.sh` qanday ruxsat beradi?",
+          "explanation": "Har raqam — r=4, w=2, x=1 yig'indisi: 7=rwx, 5=r-x, 4=r--. Katalog uchun x — ichiga kirish (cd) huquqi, r — ro'yxatni ko'rish. Xavfsizlik: 777 deyarli hech qachon to'g'ri javob emas."
+        },
+        {
           "id": 31080,
           "code": "LU05",
           "level": "M",
@@ -16951,6 +17555,28 @@
           "section": "v2",
           "question": "ACL (setfacl/getfacl) qachon kerak?",
           "explanation": "Owner/group/others yetmaganda: aniq userga yoki guruhga qo'shimcha ruxsat. ls'da '+' belgisi."
+        },
+        {
+          "id": 30576,
+          "code": "LX22",
+          "level": "M",
+          "type": "card",
+          "topic": "Linux users",
+          "domain": "linux",
+          "section": "v2",
+          "question": "`sudo` va `setuid` bit: xavfi nima?",
+          "explanation": "Topish: `find / -perm -4000 -type f 2>/dev/null`. GTFOBins — qaysi binary'lardan privilege escalation qilish mumkinligi ro'yxati. Minimal huquq: sudoers'da aniq buyruq va argumentlar; capability'lar (setcap cap_net_bind_service) setuid o'rniga."
+        },
+        {
+          "id": 30681,
+          "code": "LX47",
+          "level": "M",
+          "type": "card",
+          "topic": "Linux users",
+          "domain": "linux",
+          "section": "v2",
+          "question": "Fayl ruxsatlaridagi sticky bit, setuid, setgid nima?",
+          "explanation": "`ls -l` da: `-rwsr-xr-x` (setuid), `drwxrwsr-x` (setgid), `drwxrwxrwt` (sticky, /tmp). setgid katalog — jamoaviy papkalar uchun qulay. umask (odatda 022) yangi fayl ruxsatlarini belgilaydi."
         },
         {
           "id": 31086,
@@ -17262,528 +17888,111 @@
       ]
     },
     {
-      "id": "v4",
-      "name": "Linux filesystems",
+      "id": "v11",
+      "name": "Processes & memory",
       "domain": "linux",
       "topics": [
-        "Filesystems"
+        "Processes"
       ],
       "questions": [
         {
-          "id": 31103,
-          "code": "LF01",
+          "id": 30558,
+          "code": "LX4",
           "level": "J",
           "type": "card",
-          "topic": "Filesystems",
+          "topic": "Processes",
           "domain": "linux",
-          "section": "v4",
-          "question": "Linux katalog ierarxiyasi (FHS): /etc, /var, /usr, /opt, /tmp nima uchun?",
-          "explanation": "/etc — config, /var — o'zgaruvchan ma'lumot (log, db), /usr — o'rnatilgan dastur, /opt — 3rd party, /tmp — vaqtinchalik."
+          "section": "v11",
+          "question": "Jarayonni terminal yopilgandan keyin ham ishlab turishi uchun?",
+          "explanation": "Terminal yopilganda SIGHUP yuboriladi — nohup uni e'tiborsiz qoldiradi. Lekin nohup bilan restart, log, resurs cheklovi yo'q — uzoq yashaydigan servis uchun systemd yoki konteyner orkestratori to'g'ri yo'l."
         },
         {
-          "id": 31104,
-          "code": "LF02",
-          "level": "J",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "mount va /etc/fstab nima? Nega UUID ishlatiladi?",
-          "explanation": "mount — qurilmani dir'ga ulaydi. fstab — boot'da avtomatik. /dev/sdX nomi o'zgarishi mumkin, UUID o'zgarmaydi."
-        },
-        {
-          "id": 31105,
-          "code": "LF03",
-          "level": "J",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "df va du farqi nima?",
-          "explanation": "df — FS darajasida bo'sh/band joy. du — fayl/dir hajmini yig'adi."
-        },
-        {
-          "id": 31106,
-          "code": "LF04",
+          "id": 30561,
+          "code": "LX7",
           "level": "M",
           "type": "card",
-          "topic": "Filesystems",
+          "topic": "Processes",
           "domain": "linux",
-          "section": "v4",
-          "question": "ext4, XFS va Btrfs farqi; qachon qaysi?",
-          "explanation": "ext4 — universal, shrink mumkin. XFS — katta fayl, parallel IO, shrink yo'q (RHEL default). Btrfs — CoW, snapshot, checksum."
+          "section": "v11",
+          "question": "Zombie jarayon nima va uni qanday yo'qotasan?",
+          "explanation": "Zombie allaqachon o'lik — unga signal ta'sir qilmaydi. Ko'p zombie PID tugashiga olib keladi (pid_max). Konteynerda PID 1 bo'lgan ilova wait() qilmasa zombie yig'iladi — tini yoki `docker run --init` ishlatiladi. Orphan esa — ota-jarayoni o'lgan, lekin o'zi tirik jarayon."
         },
         {
-          "id": 31107,
-          "code": "LF05",
+          "id": 30562,
+          "code": "LX8",
           "level": "M",
           "type": "card",
-          "topic": "Filesystems",
+          "topic": "Processes",
           "domain": "linux",
-          "section": "v4",
-          "question": "Disk to'liq emas (df), lekin 'No space left on device'. Sabab?",
-          "explanation": "Inode tugagan (ko'p kichik fayl), reserved blocks, yoki o'chirilgan lekin ochiq fayl boshqa holat. df -i tekshir."
+          "section": "v11",
+          "question": "`ps aux` dagi STAT ustunidagi `D` holati nimani bildiradi?",
+          "explanation": "Boshqa holatlar: R — ishlayapti/navbatda, S — interruptible sleep, T — to'xtatilgan, Z — zombie. Ko'p D-holat jarayonlar load average'ni oshiradi, CPU esa bo'sh turadi. Sabab: sekin disk, osilgan NFS, yadro drayveri."
         },
         {
-          "id": 31108,
-          "code": "LF06",
+          "id": 30563,
+          "code": "LX9",
           "level": "M",
           "type": "card",
-          "topic": "Filesystems",
+          "topic": "Processes",
           "domain": "linux",
-          "section": "v4",
-          "question": "O'chirilgan fayl joyni bo'shatmayapti. Nega va qanday hal qilinadi?",
-          "explanation": "Process faylni ochiq ushlab turibdi; inode link soni 0 lekin fd bor. lsof +L1, process restart yoki fd'ni truncate."
+          "section": "v11",
+          "question": "`fork()` va `exec()` farqi?",
+          "explanation": "Copy-on-write tufayli fork arzon — sahifalar faqat yozilganda nusxalanadi. Redis BGSAVE shu mexanizmdan foydalanadi (katta yozish yukida xotira ikki barobarga yaqinlashishi mumkin). Dockerfile'da exec-form ENTRYPOINT ilovani to'g'ridan-to'g'ri PID 1 qiladi."
         },
         {
-          "id": 31109,
-          "code": "LF07",
+          "id": 30565,
+          "code": "LX11",
           "level": "M",
           "type": "card",
-          "topic": "Filesystems",
+          "topic": "Processes",
           "domain": "linux",
-          "section": "v4",
-          "question": "Journaling nima va ext4 data=ordered rejimi nimani kafolatlaydi?",
-          "explanation": "Metadata o'zgarishi avval jurnalga yoziladi — crash'dan keyin FS izchil. ordered: data metadata'dan oldin diskka tushadi."
+          "section": "v11",
+          "question": "`free -m` da `available` kam, `buff/cache` esa katta. Xotira yetishmayaptimi?",
+          "explanation": "'Linux ate my RAM' — klassik noto'g'ri tushuncha. `echo 3 > /proc/sys/vm/drop_caches` production'da deyarli hech qachon kerak emas (faqat benchmark). Haqiqiy bosim belgilari: swap in/out (vmstat si/so), PSI (/proc/pressure/memory), OOM killer loglari."
         },
         {
-          "id": 31110,
-          "code": "LF08",
+          "id": 30566,
+          "code": "LX12",
           "level": "M",
           "type": "card",
-          "topic": "Filesystems",
+          "topic": "Processes",
           "domain": "linux",
-          "section": "v4",
-          "question": "tmpfs, procfs, sysfs nima?",
-          "explanation": "tmpfs — RAM'dagi FS. procfs (/proc) — process va kernel holati. sysfs (/sys) — qurilma va driver parametrlari."
+          "section": "v11",
+          "question": "OOM killer nima va qaysi jarayonni tanlaydi?",
+          "explanation": "Konteynerda cgroup limiti oshsa, o'sha cgroup ichida OOM bo'ladi (K8s: OOMKilled, exit code 137 = 128+9). Kritik jarayonlarni (sshd) oom_score_adj=-1000 bilan himoyalash mumkin. Go ilovada GOMEMLIMIT'ni konteyner limitidan biroz pastga qo'yish GC'ni ertaroq ishga tushiradi."
         },
         {
-          "id": 31111,
-          "code": "LF09",
+          "id": 30543,
+          "code": "DO9",
           "level": "M",
           "type": "card",
-          "topic": "Filesystems",
+          "topic": "Processes",
           "domain": "linux",
-          "section": "v4",
-          "question": "Foydali mount opsiyalari: noatime, noexec, nosuid, nodev, ro.",
-          "explanation": "noatime — o'qishda atime yozilmaydi (IO kamayadi). noexec/nosuid/nodev — /tmp kabi joylarda xavfsizlik."
+          "section": "v11",
+          "question": "Servis `kill -9` o'rniga `kill -15` (SIGTERM) bilan to'xtatilishi nega muhim?",
+          "explanation": "Kubernetes ham avval SIGTERM yuboradi, terminationGracePeriodSeconds (default 30s)dan keyin SIGKILL. Konteynerda PID 1 muammosi: shell-form ENTRYPOINT signalni ilovaga uzatmaydi — exec-form yoki tini ishlating."
         },
         {
-          "id": 31112,
-          "code": "LF10",
+          "id": 30545,
+          "code": "DO11",
+          "level": "M",
+          "type": "card",
+          "topic": "Processes",
+          "domain": "linux",
+          "section": "v11",
+          "question": "systemd servisi crash bo'lsa avtomatik qayta ishga tushishi uchun?",
+          "explanation": "`StartLimitIntervalSec`/`StartLimitBurst` cheksiz restart tsiklini to'xtatadi. Resurs cheklovlari ham unit'da: MemoryMax, CPUQuota (cgroups). Xavfsizlik: User=, NoNewPrivileges=yes, ProtectSystem=strict."
+        },
+        {
+          "id": 30564,
+          "code": "LX10",
           "level": "S",
           "type": "card",
-          "topic": "Filesystems",
+          "topic": "Processes",
           "domain": "linux",
-          "section": "v4",
-          "question": "fsync, page cache va 'yozildi' degan nima? Ma'lumot qachon yo'qolishi mumkin?",
-          "explanation": "write() page cache'ga yozadi; diskka keyin. fsync gacha crash = yo'qotish. Yangi faylda dir'ni ham fsync qil."
-        },
-        {
-          "id": 31113,
-          "code": "LF11",
-          "level": "S",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "XFS'ni kichraytirish kerak bo'lsa nima qilasan?",
-          "explanation": "XFS shrink qo'llamaydi. Yangi kichik LV/disk, xfsdump/rsync bilan ko'chirish, mount almashtirish."
-        },
-        {
-          "id": 31114,
-          "code": "LF12",
-          "level": "S",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Copy-on-write FS (Btrfs/ZFS) va DB: qanday muammo bor?",
-          "explanation": "CoW random write'da fragmentatsiya va write amplification beradi. DB uchun nodatacow/chattr +C yoki ZFS recordsize tuning."
-        },
-        {
-          "id": 31115,
-          "code": "LF13",
-          "level": "S",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "FS buzilganda (fsck) qanday tiklash va xavfsizlik qoidalari?",
-          "explanation": "Faqat unmount holatda fsck/xfs_repair. Avval disk image/snapshot. dmesg'da IO xatolarini tekshir."
-        },
-        {
-          "id": 31116,
-          "code": "LF14",
-          "level": "St",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Ko'p node bitta FS'ga yozishi kerak: NFS, CephFS, object storage — qanday tanlaysan?",
-          "explanation": "NFS — oddiy, bitta server, lock/cache muammolari. CephFS/GlusterFS — taqsimlangan POSIX. Object storage (S3) — eng scalable, POSIX emas."
-        },
-        {
-          "id": 30556,
-          "code": "LX2",
-          "level": "J",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Hard link va symbolic link farqi?",
-          "explanation": "Ma'lumot inode'da, nom esa katalog yozuvi. Inode link count 0 bo'lib, hech bir jarayon ochib turmaganda disk joyi bo'shaydi. `ls -li` inode raqamini ko'rsatadi."
-        },
-        {
-          "id": 30678,
-          "code": "LX44",
-          "level": "J",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Linux'da fayl turlari qanday va `ls -l` ning birinchi belgisi nimani bildiradi?",
-          "explanation": "'Hamma narsa fayl' — /dev/sda (b), /dev/null va /dev/tty (c), /run/docker.sock (s). Linux kengaytmaga qaramaydi: turni `file` buyrug'i ichki magic bayt bo'yicha aniqlaydi. `stat` — batafsil ma'lumot."
-        },
-        {
-          "id": 30682,
-          "code": "LX48",
-          "level": "J",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Linux'dagi asosiy fayl tizimi turlari?",
-          "explanation": "Aniqlash: `df -T`, `lsblk -f`, `findmnt`. Tanlov: DB serverlar uchun ko'pincha XFS yoki ext4; snapshot kerak bo'lsa Btrfs/ZFS yoki LVM snapshot. XFS'ni kichraytirib bo'lmaydi (faqat kengaytirish)."
-        },
-        {
-          "id": 30683,
-          "code": "LX49",
-          "level": "M",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Journaling fayl tizimi nima beradi?",
-          "explanation": "Jurnal fayl tizimi izchilligini kafolatlaydi, ilova ma'lumotini emas — ilova baribir fsync qilishi kerak. Btrfs/ZFS jurnal o'rniga copy-on-write ishlatadi (eski blok ustidan yozilmaydi)."
-        },
-        {
-          "id": 30684,
-          "code": "LX50",
-          "level": "M",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "tmpfs nima va qayerda ishlatiladi?",
-          "explanation": "tmpfs'ga yozilgan ma'lumot xotira hisoblanadi — konteynerda cgroup memory limitiga kiradi (kutilmagan OOM sababi). Hajm cheklovi: `mount -t tmpfs -o size=512M tmpfs /mnt/x`."
-        },
-        {
-          "id": 30686,
-          "code": "LX52",
-          "level": "M",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "`mount` va `/etc/fstab` nima?",
-          "explanation": "fstab'da /dev/sdb o'rniga UUID ishlating — qurilma nomi boot'lar orasida o'zgarishi mumkin. Tarmoq disklari uchun `nofail`, `_netdev` — aks holda disk ulanmasa server boot bo'lmaydi. Tekshirish: `mount -a` (reboot'dan oldin!). Xavfsizlik opsiyalari: noexec, nosuid, nodev."
-        },
-        {
-          "id": 30687,
-          "code": "LX53",
-          "level": "S",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Overlay fayl tizimi (overlayfs) Docker'da qanday ishlatiladi?",
-          "explanation": "Oqibatlar: katta faylni ozgina o'zgartirish ham butun faylni upper qatlamga nusxalaydi; konteyner qatlamiga ko'p yozish sekin — ma'lumot volume'da bo'lishi kerak. Keyingi qatlamda o'chirilgan fayl image hajmidan ketmaydi — build'da bitta RUN ichida tozalash."
-        },
-        {
-          "id": 30693,
-          "code": "LX59",
-          "level": "S",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Inode nima, unda nima saqlanadi va nima saqlanmaydi?",
-          "explanation": "ctime — 'creation time' EMAS, metadata o'zgargan vaqt (change time). Yaratilish vaqti (birth) ext4'da statx orqali mavjud. `noatime` mount opsiyasi o'qishdagi ortiqcha yozishni kamaytiradi."
-        },
-        {
-          "id": 30679,
-          "code": "LX45",
-          "level": "J",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "/dev/null, /dev/zero, /dev/urandom nima?",
-          "explanation": "Misollar: `cmd > /dev/null 2>&1` — chiqishni o'chirish; `dd if=/dev/zero of=file bs=1M count=100` — 100MB fayl; `head -c 32 /dev/urandom | base64` — token. Zamonaviy Linux'da /dev/random ham bloklanmaydi (5.6+)."
-        },
-        {
-          "id": 30707,
-          "code": "LX60",
-          "level": "M",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Hard link va soft (symbolic) link'ni chuqur solishtiring: `ln` va `ln -s` qanday ishlaydi, qachon qaysi biri, va 'log faylni o'chirdim, lekin disk bo'shamadi' holati bunga qanday bog'liq?",
-          "explanation": "Tekshirish: `ls -li` (inode raqami va link count), `stat`, `find -samefile`, `find -xtype l` (osilgan symlink'lar). `cp` default symlink'ni kuzatadi, `cp -P`/`-a` saqlaydi. Docker COPY va tar ham symlink'ni turlicha qayta ishlaydi — build'dagi 'fayl topilmadi' xatolarining tez-tez sababi."
-        },
-        {
-          "id": 30716,
-          "code": "LX69",
-          "level": "M",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "XFS'ni kichraytirish mumkinmi?",
-          "explanation": "ext4 — unmount qilib kichrayadi (`e2fsck` + `resize2fs`). XFS — faqat `xfs_growfs`; kichraytirish: backup + qayta yaratish."
-        },
-        {
-          "id": 30688,
-          "code": "LX54",
-          "level": "J",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Linux katalog tuzilmasi (FHS): /etc, /var, /usr, /opt, /home nima uchun?",
-          "explanation": "FHS — Filesystem Hierarchy Standard. Amaliy natija: /var alohida bo'limda bo'lsa log to'lib ketishi root fayl tizimini to'ldirmaydi. Konteyner image'da /usr immutable, holat /var yoki volume'da."
-        },
-        {
-          "id": 30689,
-          "code": "LX55",
-          "level": "J",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "/bin, /sbin, /lib, /boot, /tmp, /mnt, /media nima saqlaydi?",
-          "explanation": "Zamonaviy distributivlarda 'usrmerge': /bin -> /usr/bin, /lib -> /usr/lib symlink. /boot to'lib qolsa (eski kernellar) yangilanish buziladi — `apt autoremove`."
-        },
-        {
-          "id": 30690,
-          "code": "LX56",
-          "level": "M",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "/var/log, /var/lib, /var/run (/run), /var/cache farqi?",
-          "explanation": "Docker ma'lumoti /var/lib/docker da — disk to'lishining mashhur sababi (`docker system df`, `docker system prune`). Backup rejasi: /etc va /var/lib (servisga xos), /var/cache emas."
-        },
-        {
-          "id": 33126,
-          "code": "DW03",
-          "level": "S",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Fayl tizimi birdan read-only bo'lib qoldi (`Read-only file system`). Nima bo'ldi va nima qilasan?",
-          "explanation": "ext4 xato (I/O error, journal buzilishi) aniqlaganda `errors=remount-ro` bo'yicha o'zini ro qiladi — ma'lumotni himoya qilish uchun. Sabab ko'pincha disk/volume muammosi. `dmesg` -> disk sog'ligi -> backup -> umount qilib fsck. Faqat `remount,rw` bilan \"tuzatish\" xavfli."
-        },
-        {
-          "id": 33127,
-          "code": "DW04",
-          "level": "S",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "NFS mount osilib qoldi: `df`, `ls` qotadi, jarayonlar D-state. Nima qilasan?",
-          "explanation": "NFS `hard` mount'da server javob bermasa client cheksiz kutadi (ma'lumot yo'qolmasligi uchun). Server/tarmoqni tikla — eng yaxshi yechim. Majburiy: `umount -f -l`. Oldini olish: `timeo/retrans`, `nofail`, `_netdev`, monitoring, automount."
-        },
-        {
-          "id": 33128,
-          "code": "DW05",
-          "level": "S",
-          "type": "card",
-          "topic": "Filesystems",
-          "domain": "linux",
-          "section": "v4",
-          "question": "Inode to'ldi (`df -i` 100%), joy esa bor. Qanday topasan va hal qilasan?",
-          "explanation": "Millionlab mayda fayl (session, cache, mail queue, PHP sessions, k8s/docker overlay, tmp). Qaysi katalogda fayl ko'pligini sanab top, xavfsiz tozala, sababni tuzat (cleanup job, TTL). ext4'da inode soni mkfs paytida qotadi — ko'paytirib bo'lmaydi."
-        }
-      ]
-    },
-    {
-      "id": "v16",
-      "name": "Disks, partitions & RAID",
-      "domain": "linux",
-      "topics": [
-        "Disks & RAID"
-      ],
-      "questions": [
-        {
-          "id": 31347,
-          "code": "DY01",
-          "level": "J",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "Diskdagi qurilmalarni qanday ko'rasan? `lsblk`, `blkid`, `fdisk -l`, `df` farqi.",
-          "explanation": "lsblk — blok qurilmalar daraxti (disk -> partition -> LVM -> mount). blkid — UUID va FS turi. fdisk -l — partition jadvali. df — faqat mount qilingan FS'lar band/bo'sh joyi."
-        },
-        {
-          "id": 31348,
-          "code": "DY02",
-          "level": "J",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "Serverga yangi disk qo'shildi. Uni ishlatishgacha bo'lgan to'liq qadamlar?",
-          "explanation": "lsblk bilan top -> partition (parted/fdisk, GPT) -> mkfs -> mkdir mount point -> mount -> UUID bilan /etc/fstab -> `mount -a` bilan tekshir."
-        },
-        {
-          "id": 31349,
-          "code": "DY03",
-          "level": "J",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "MBR va GPT farqi? `fdisk`, `gdisk`, `parted` qachon?",
-          "explanation": "MBR: 2 TiB limit, 4 primary (yoki extended+logical), BIOS. GPT: katta disklar, 128 partition, zaxira header, CRC, UEFI. fdisk — interaktiv (hozir GPT ham), gdisk — GPT uchun, parted — skriptlash va resize uchun qulay."
-        },
-        {
-          "id": 31350,
-          "code": "DY04",
-          "level": "M",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "Cloud'da disk (EBS/PD) kattalashtirildi. Partition va FS'ni downtime'siz kengaytir.",
-          "explanation": "Kernel yangi o'lchamni ko'rsin (rescan) -> `growpart` partition'ni kengaytiradi -> FS: ext4 `resize2fs`, XFS `xfs_growfs` (mount point bilan). LVM bo'lsa: pvresize -> lvextend -r."
-        },
-        {
-          "id": 31351,
-          "code": "DY05",
-          "level": "M",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "`mkfs` va FS sozlamalari: ext4 vs XFS yaratishda kerakli flaglar, inode soni, reserved blocks.",
-          "explanation": "`mkfs.ext4 -L label -m 1 -i <bytes-per-inode>`; XFS: `mkfs.xfs -L label`. ext4 default 5% root uchun rezerv — katta ma'lumot diskida `-m 0/1` yoki `tune2fs -m 1`. Mayda fayllar ko'p bo'lsa inode'ni ko'proq ber (XFS dinamik)."
-        },
-        {
-          "id": 31352,
-          "code": "DY06",
-          "level": "M",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "`mount` opsiyalari va buyruqlari: `-o remount`, `umount` \"target is busy\", bind mount, `findmnt`.",
-          "explanation": "`mount -o remount,ro /` — qayta mount; busy bo'lsa `lsof +D` / `fuser -vm` bilan kim ushlayotganini top; `umount -l` lazy. Bind mount — katalogni boshqa joyda ko'rsatish. findmnt — mount daraxti."
-        },
-        {
-          "id": 31353,
-          "code": "DY07",
-          "level": "M",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "RAID darajalari: 0, 1, 5, 6, 10 — farqi, sig'imi, nechta disk o'lishiga chidaydi?",
-          "explanation": "0 — striping, tez, himoya yo'q. 1 — mirror. 5 — parity, 1 disk. 6 — 2 parity, 2 disk. 10 — mirror'lar ustida stripe, yozish tez, har juftdan 1 disk. RAID backup emas."
-        },
-        {
-          "id": 31354,
-          "code": "DY08",
-          "level": "M",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "`mdadm` bilan software RAID yaratish, holatini tekshirish va o'lgan diskni almashtirish.",
-          "explanation": "`mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sdb /dev/sdc`, holat `cat /proc/mdstat` va `mdadm --detail`. Almashtirish: --fail -> --remove -> yangi disk --add -> rebuild kuzat. Config `mdadm --detail --scan >> mdadm.conf` + initramfs."
-        },
-        {
-          "id": 31355,
-          "code": "DY09",
-          "level": "M",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "Disk sog'lig'ini qanday tekshirasan? `smartctl`, `dmesg` I/O error, `badblocks`.",
-          "explanation": "`smartctl -a /dev/sda` (Reallocated_Sector_Ct, Pending, Offline_Uncorrectable, NVMe: Percentage Used, Media errors), `dmesg -T | grep -i error`, `smartctl -t short`. Belgilar paydo bo'lsa — backup va almashtirish."
-        },
-        {
-          "id": 31356,
-          "code": "DY10",
-          "level": "S",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "Disk/storage performance'ni qanday o'lchaysan? `fio`, `dd` va ularning tuzoqlari.",
-          "explanation": "`fio` — real yuklamaga o'xshash test (random/sequential, blok o'lchami, iodepth, direct=1). `dd` faqat taxminiy sequential va page cache tufayli aldaydi. IOPS, throughput, latency (p99) uchala metrika."
-        },
-        {
-          "id": 34020,
-          "code": "JR20",
-          "level": "J",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "`lsblk` va `blkid` nima ko'rsatadi?",
-          "explanation": "`lsblk` — disk/partition daraxti, hajmi, mount point. `blkid` — UUID va filesystem turi."
-        },
-        {
-          "id": 34021,
-          "code": "JR21",
-          "level": "J",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "Yangi diskni formatlab, doimiy mount qilish qadamlari?",
-          "explanation": "Partition (ixtiyoriy) → `mkfs` → `mkdir` → `mount` → `/etc/fstab` (UUID bilan) → `mount -a` bilan tekshirish."
-        },
-        {
-          "id": 34022,
-          "code": "JR22",
-          "level": "J",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "MBR va GPT farqi?",
-          "explanation": "MBR — eski, 2 TB gacha va 4 primary partition. GPT — UEFI bilan, katta disklar, 128 partition, zaxira header."
-        },
-        {
-          "id": 34023,
-          "code": "JR23",
-          "level": "J",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "RAID 0, 1, 5, 10 farqi?",
-          "explanation": "0 — tezlik, himoya yo'q; 1 — mirror; 5 — parity, 1 disk yo'qolishiga chidaydi; 10 — mirror+stripe, tez va ishonchli."
-        },
-        {
-          "id": 34024,
-          "code": "JR24",
-          "level": "J",
-          "type": "card",
-          "topic": "Disks & RAID",
-          "domain": "linux",
-          "section": "v16",
-          "question": "Disk sog'ligini qanday tekshirasiz?",
-          "explanation": "`smartctl` (SMART), `dmesg` dagi I/O xatolari, `iostat` bilan yuklama."
+          "section": "v11",
+          "question": "Jarayon osilib qoldi, CPU 0%. Nima qilayotganini qanday ko'rasan?",
+          "explanation": "Odatiy topilmalar: futex (lock kutish — deadlock), read on socket (timeout'siz tarmoq chaqiruvi), connect (DNS/firewall), flock. strace production'da ehtiyotkorlik bilan — jarayonni sezilarli sekinlashtiradi; eBPF vositalar (bpftrace, offcputime) yengilroq."
         }
       ]
     },
@@ -17829,6 +18038,17 @@
           "explanation": "Bootloader: kernel tanlash menyusi, kernel + initramfs yuklaydi, cmdline uzatadi. `/etc/default/grub` tahrirlanadi, keyin `update-grub` / `grub2-mkconfig -o ...`. `grub.cfg`ni qo'lda tahrirlama."
         },
         {
+          "id": 31247,
+          "code": "LB06",
+          "level": "J",
+          "type": "card",
+          "topic": "Boot & runlevels",
+          "domain": "linux",
+          "section": "v8",
+          "question": "Runlevel nima? 0–6 qiymatlari.",
+          "explanation": "SysV init holatlari: 0 halt, 1 single-user, 2–4 multi-user (distroga qarab), 3 multi-user + network (text), 5 graphical, 6 reboot."
+        },
+        {
           "id": 31245,
           "code": "LB04",
           "level": "M",
@@ -17849,17 +18069,6 @@
           "section": "v8",
           "question": "Kernel command line nima? Foydali parametrlar.",
           "explanation": "Bootloader kernel'ga uzatadigan parametrlar: `root=`, `ro`, `quiet`, `init=`, `systemd.unit=`, `console=`, `mitigations=`, `cgroup` sozlamalari. `/proc/cmdline` da ko'rinadi."
-        },
-        {
-          "id": 31247,
-          "code": "LB06",
-          "level": "J",
-          "type": "card",
-          "topic": "Boot & runlevels",
-          "domain": "linux",
-          "section": "v8",
-          "question": "Runlevel nima? 0–6 qiymatlari.",
-          "explanation": "SysV init holatlari: 0 halt, 1 single-user, 2–4 multi-user (distroga qarab), 3 multi-user + network (text), 5 graphical, 6 reboot."
         },
         {
           "id": 31248,
@@ -17895,6 +18104,17 @@
           "explanation": "rescue — single-user: local FS mount, asosiy servislar, network yo'q, root shell. emergency — eng minimal: root `/` read-only, boshqa hech narsa mount yo'q. FS/fstab buzilganda — emergency."
         },
         {
+          "id": 31254,
+          "code": "LB13",
+          "level": "M",
+          "type": "card",
+          "topic": "Boot & runlevels",
+          "domain": "linux",
+          "section": "v8",
+          "question": "systemd target'lar va `WantedBy=multi-user.target` nima? `systemctl enable` aslida nima qiladi?",
+          "explanation": "Target — unit'lar guruhi (sinxronizatsiya nuqtasi). `enable` `[Install]` bo'yicha `/etc/systemd/system/multi-user.target.wants/` ga symlink yaratadi — target ishga tushganda servis ham tortiladi."
+        },
+        {
           "id": 31251,
           "code": "LB10",
           "level": "S",
@@ -17928,15 +18148,15 @@
           "explanation": "`systemd-analyze` (firmware/loader/kernel/userspace vaqti), `systemd-analyze blame`, `critical-chain`, `plot > boot.svg`; `journalctl -b` timeout'lar (masalan, network-online, fstab'dagi yo'q disk 90s)."
         },
         {
-          "id": 31254,
-          "code": "LB13",
-          "level": "M",
+          "id": 30581,
+          "code": "LX27",
+          "level": "S",
           "type": "card",
           "topic": "Boot & runlevels",
           "domain": "linux",
           "section": "v8",
-          "question": "systemd target'lar va `WantedBy=multi-user.target` nima? `systemctl enable` aslida nima qiladi?",
-          "explanation": "Target — unit'lar guruhi (sinxronizatsiya nuqtasi). `enable` `[Install]` bo'yicha `/etc/systemd/system/multi-user.target.wants/` ga symlink yaratadi — target ishga tushganda servis ham tortiladi."
+          "question": "Server boot bo'lish jarayonini BIOS'dan login'gacha tushuntirib ber.",
+          "explanation": "Debugging: `systemd-analyze blame`/`critical-chain` — sekin boot; `journalctl -b -1` — oldingi boot loglari; kernel panic uchun serial console. Bulutda: instance console output/screenshot."
         },
         {
           "id": 31255,
@@ -17985,693 +18205,34 @@
       ]
     },
     {
-      "id": "v14",
-      "name": "systemd, services & cron",
-      "domain": "linux",
-      "topics": [
-        "systemd & services"
-      ],
-      "questions": [
-        {
-          "id": 31285,
-          "code": "DX01",
-          "level": "J",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "systemd, systemctl va journalctl farqi nima? (\"systemctl vs systemd\")",
-          "explanation": "systemd — init tizimi va servis menejeri (PID 1). systemctl — unga buyruq beradigan CLI. journalctl — systemd-journald loglarini o'qiydigan CLI."
-        },
-        {
-          "id": 31286,
-          "code": "DX02",
-          "level": "J",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "`systemctl start` va `systemctl enable` farqi? `--now` nima?",
-          "explanation": "start — hozir ishga tushiradi (reboot'dan keyin yo'q). enable — boot'da avtomatik (symlink yaratadi), hozir ishga tushirmaydi. `enable --now` — ikkalasi."
-        },
-        {
-          "id": 31287,
-          "code": "DX03",
-          "level": "J",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "`restart` va `reload` farqi? `reload-or-restart` qachon?",
-          "explanation": "restart — jarayon o'ldiriladi va qayta ko'tariladi (ulanishlar uziladi). reload — jarayon tirik, faqat config qayta o'qiladi (odatda SIGHUP), unit'da ExecReload bo'lsa."
-        },
-        {
-          "id": 31288,
-          "code": "DX04",
-          "level": "J",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "`systemctl daemon-reload` nima va qachon kerak?",
-          "explanation": "Unit fayllar (.service) diskda o'zgarganda systemd'ga ularni qayta o'qitadi. Servisni restart qilmaydi."
-        },
-        {
-          "id": 31289,
-          "code": "DX05",
-          "level": "J",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "Servis ishlamayapti. Birinchi qaysi buyruqlar?",
-          "explanation": "`systemctl status app` -> `journalctl -u app -e` / `-b` -> unit faylni ko'r (`systemctl cat app`) -> qo'lda ishga tushirib ko'r."
-        },
-        {
-          "id": 31298,
-          "code": "DX14",
-          "level": "J",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "crontab sintaksisi: `*/5 * * * *` nima? `crontab -e/-l` va `/etc/crontab` farqi?",
-          "explanation": "5 maydon: daqiqa soat kun oy hafta_kuni. */5 — har 5 daqiqada. crontab -e — user crontab'i; /etc/crontab va /etc/cron.d/* — tizim, 6-maydon user nomi."
-        },
-        {
-          "id": 33465,
-          "code": "DW16",
-          "level": "J",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "`cron`, `anacron` va systemd timer farqi?",
-          "explanation": "cron — aniq vaqtda ishlaydi, server o'chiq bo'lsa o'tkazib yuboradi. anacron — kunlik/haftalik ishlarni server yoqilganda bajarib qo'yadi (laptop, vaqti-vaqti bilan o'chadigan server). systemd timer — ikkalasining imkoniyati: `Persistent=true`, log journald'da, bog'liqliklar."
-        },
-        {
-          "id": 31290,
-          "code": "DX06",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "O'z ilovang uchun systemd unit fayl yoz (Go binary, alohida user, auto-restart).",
-          "explanation": "`/etc/systemd/system/app.service`: [Unit] After/Wants, [Service] User, ExecStart, Restart=on-failure, Environment, limits; [Install] WantedBy=multi-user.target."
-        },
-        {
-          "id": 31291,
-          "code": "DX07",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "Unit `Type=` qiymatlari: simple, exec, forking, oneshot, notify — farqi?",
-          "explanation": "systemd servis qachon \"tayyor\" deb hisoblashini belgilaydi. simple — darhol; exec — exec() muvaffaqiyatli bo'lgach; forking — ota jarayon chiqqach; oneshot — tugagach; notify — ilova sd_notify(READY=1) yuborganda."
-        },
-        {
-          "id": 31292,
-          "code": "DX08",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "`Restart=` qiymatlari va `StartLimitBurst`/`StartLimitIntervalSec` nima?",
-          "explanation": "Restart=no/on-failure/always/on-abnormal... servis o'lganda qayta ishga tushirish siyosati. StartLimit — ma'lum vaqtda N martadan ko'p restart bo'lsa systemd taslim bo'ladi (start-limit-hit)."
-        },
-        {
-          "id": 31293,
-          "code": "DX09",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "`Wants`, `Requires`, `After`, `Before`, `BindsTo` farqi?",
-          "explanation": "Wants/Requires — dependency (nimani birga ishga tushirish); After/Before — tartib (ordering). Ular mustaqil: Requires=X tartib bermaydi, After=X ham kerak."
-        },
-        {
-          "id": 31294,
-          "code": "DX10",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "Paket bergan unit faylni qanday to'g'ri o'zgartirasan? (drop-in, `systemctl edit`)",
-          "explanation": "`systemctl edit nginx` — `/etc/systemd/system/nginx.service.d/override.conf` yaratadi; paket yangilanganda yo'qolmaydi. To'liq almashtirish: `systemctl edit --full`."
-        },
-        {
-          "id": 31295,
-          "code": "DX11",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "journalctl'ning eng kerakli flaglari?",
-          "explanation": "-u unit, -f follow, -e end, -b boot, --since/--until, -p priority, -o format, -k kernel, --disk-usage, --vacuum-*."
-        },
-        {
-          "id": 31296,
-          "code": "DX12",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "journald disk to'ldiryapti. Qanday cheklaysan?",
-          "explanation": "`/etc/systemd/journald.conf`: SystemMaxUse=, SystemKeepFree=, MaxRetentionSec=; restart journald; bir martalik tozalash `journalctl --vacuum-size`."
-        },
-        {
-          "id": 31297,
-          "code": "DX13",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "systemd timer va cron farqi? Timer qanday yoziladi?",
-          "explanation": "cron — oddiy, klassik. timer — unit bilan birlashgan: log journald'da, dependency, Persistent= (o'tkazib yuborilganini bajaradi), RandomizedDelaySec, resource limit."
-        },
-        {
-          "id": 31299,
-          "code": "DX15",
-          "level": "M",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "Cron job qo'lda ishlaydi, cron'da ishlamaydi. Sabablari?",
-          "explanation": "Environment farqi: PATH, HOME, shell (sh, bash emas), working directory, `%` belgisi, ruxsat, ssh-agent/credentials yo'q, crontab oxirida newline yo'q."
-        },
-        {
-          "id": 31300,
-          "code": "DX16",
-          "level": "S",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "systemd'da servisni resurs bilan cheklash (CPU, RAM, IO) va hardening qanday?",
-          "explanation": "cgroup v2 asosida: MemoryMax, MemoryHigh, CPUQuota, CPUWeight, IOWeight, TasksMax. Hardening: NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, CapabilityBoundingSet, SystemCallFilter. Baho: `systemd-analyze security`."
-        },
-        {
-          "id": 31301,
-          "code": "DX17",
-          "level": "S",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "Graceful shutdown: `systemctl stop` paytida nima sodir bo'ladi?",
-          "explanation": "systemd ExecStop (bo'lsa) bajaradi, so'ng KillSignal (SIGTERM) cgroup'dagi jarayonlarga, TimeoutStopSec kutadi, keyin SIGKILL. KillMode= kimga yuborilishini belgilaydi."
-        },
-        {
-          "id": 31302,
-          "code": "DX18",
-          "level": "S",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "Socket activation va `systemd-analyze` vositalari nima beradi?",
-          "explanation": "Socket activation: systemd portni o'zi ochadi, birinchi ulanishda servisni ko'taradi; restart paytida ulanishlar navbatda kutadi. systemd-analyze — boot vaqti, critical-chain, unit tekshiruvi, security."
-        },
-        {
-          "id": 33137,
-          "code": "DW14",
-          "level": "S",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "Servis restart-loop'da (crash -> restart -> crash). Qanday tahlil qilasan?",
-          "explanation": "`systemctl status` (restart counter, exit code/signal), `journalctl -u app -b --no-pager` birinchi xatoni top (oxirgisi emas), exit code ma'nosini aniqla (1 config, 203 EXEC, 137 OOM, 139 SIGSEGV), coredump (`coredumpctl`), qo'lda shu user/env bilan ishga tushir, so'nggi o'zgarish (deploy/config/secret)."
-        },
-        {
-          "id": 33138,
-          "code": "DW15",
-          "level": "S",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "journald yoki ilova loglarida vaqt mos kelmaydi / boot oralig'ida loglar yo'qolgan. Nima sabab?",
-          "explanation": "Journal volatile (`/run/log/journal`, reboot'da yo'qoladi) — `Storage=persistent` yoki `/var/log/journal` yarat. Rate limit (`Suppressed N messages`). Vaqt: soat sinxron emas yoki timezone farqi (UTC vs local). Crash oldidagi loglar diskka flush bo'lmagan."
-        },
-        {
-          "id": 34096,
-          "code": "JR96",
-          "level": "J",
-          "type": "card",
-          "topic": "systemd & services",
-          "domain": "linux",
-          "section": "v14",
-          "question": "`systemctl start nginx` ostida nima bo'ladi?",
-          "explanation": "systemctl D-Bus orqali systemd (PID 1) ga so'rov yuboradi; systemd unit faylni o'qib, dependency'larni ishga tushiradi va jarayonni o'z cgroup'ida boshlaydi, kuzatib turadi."
-        }
-      ]
-    },
-    {
-      "id": "v11",
-      "name": "Kernel & processes",
-      "domain": "linux",
-      "topics": [
-        "Kernel & processes"
-      ],
-      "questions": [
-        {
-          "id": 30558,
-          "code": "LX4",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Jarayonni terminal yopilgandan keyin ham ishlab turishi uchun?",
-          "explanation": "Terminal yopilganda SIGHUP yuboriladi — nohup uni e'tiborsiz qoldiradi. Lekin nohup bilan restart, log, resurs cheklovi yo'q — uzoq yashaydigan servis uchun systemd yoki konteyner orkestratori to'g'ri yo'l."
-        },
-        {
-          "id": 30559,
-          "code": "LX5",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "`/proc` katalogi nima?",
-          "explanation": "`ps`, `top`, `free` ham ma'lumotni /proc'dan o'qiydi. /proc/<pid>/fd — ochiq fayllar, /proc/<pid>/limits — ulimit'lar, /proc/<pid>/status — VmRSS va h.k. /sys — qurilmalar va cgroups uchun shunga o'xshash."
-        },
-        {
-          "id": 30663,
-          "code": "LX29",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Linux kernel nima va user space'dan farqi?",
-          "explanation": "Ajratish CPU darajasida (ring 0 va ring 3). Ilova xatosi faqat o'zini o'ldiradi, kernel xatosi — butun tizimni (kernel panic). 'Linux' so'zi aslida faqat kernel; to'liq OS — kernel + GNU vositalar + distributiv (Ubuntu, RHEL, Alpine)."
-        },
-        {
-          "id": 30664,
-          "code": "LX30",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "System call nima? Misol keltiring.",
-          "explanation": "Odatda to'g'ridan-to'g'ri emas, libc orqali chaqiriladi (printf -> write). Syscall — kontekst almashuvi, arzon emas; shuning uchun bufferlash (bufio), batching, io_uring/epoll kabi mexanizmlar. `strace -c ./app` — syscall statistikasi."
-        },
-        {
-          "id": 31336,
-          "code": "DX52",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Signal'lar: SIGTERM, SIGKILL, SIGHUP, SIGINT, SIGSTOP farqi? `kill`, `pkill`, `killall`.",
-          "explanation": "SIGTERM(15) — iltimos to'xta (ushlanadi). SIGKILL(9) — majburiy, ushlanmaydi. SIGHUP(1) — terminal uzildi / daemonlarda config reload. SIGINT(2) — Ctrl+C. SIGSTOP(19)/SIGCONT — pauza/davom (Ctrl+Z = SIGTSTP)."
-        },
-        {
-          "id": 31337,
-          "code": "DX53",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Foreground/background: `&`, Ctrl+Z, `bg`, `fg`, `jobs`, `nohup`, `disown`, tmux/screen.",
-          "explanation": "`cmd &` — background; Ctrl+Z to'xtatadi; bg/fg davom ettiradi; jobs ro'yxat. Terminal yopilganda SIGHUP keladi — nohup/disown/setsid yoki tmux bilan himoya. Uzoq ish uchun eng yaxshisi tmux yoki systemd-run."
-        },
-        {
-          "id": 33412,
-          "code": "WM01",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Kernel modullari: `lsmod`, `modprobe`, `modinfo` va modulni boot'da yuklash?",
-          "explanation": "Modul — kernel'ga runtime'da yuklanadigan kod (drayver, filesystem, netfilter). `lsmod` — yuklanganlar, `modprobe` — dependency'lari bilan yuklash/olib tashlash, `modinfo` — ma'lumot. Doimiy: `/etc/modules-load.d/`, parametr: `/etc/modprobe.d/`."
-        },
-        {
-          "id": 33413,
-          "code": "WM02",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Server hardware ma'lumotini qanday olasiz: `lscpu`, `free`, `lsblk`, `dmidecode`, `lspci`?",
-          "explanation": "lscpu — CPU (yadro, thread, NUMA, virtualizatsiya); free — RAM; lsblk — disklar; dmidecode — BIOS, motherboard, RAM slotlari (root); lspci/lsusb — qurilmalar; `nproc` — mavjud CPU soni."
-        },
-        {
-          "id": 33463,
-          "code": "LX59",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "File descriptor nima? stdin/stdout/stderr va `2>&1` qanday ishlaydi?",
-          "explanation": "File descriptor — process ochgan fayl/socket/pipe uchun kernel bergan butun son. 0=stdin, 1=stdout, 2=stderr. `2>&1` — stderr'ni stdout ketayotgan joyga yo'naltiradi. Har ulanish ham FD — limit (`ulimit -n`) shundan."
-        },
-        {
-          "id": 30543,
-          "code": "DO9",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Servis `kill -9` o'rniga `kill -15` (SIGTERM) bilan to'xtatilishi nega muhim?",
-          "explanation": "Kubernetes ham avval SIGTERM yuboradi, terminationGracePeriodSeconds (default 30s)dan keyin SIGKILL. Konteynerda PID 1 muammosi: shell-form ENTRYPOINT signalni ilovaga uzatmaydi — exec-form yoki tini ishlating."
-        },
-        {
-          "id": 30545,
-          "code": "DO11",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "systemd servisi crash bo'lsa avtomatik qayta ishga tushishi uchun?",
-          "explanation": "`StartLimitIntervalSec`/`StartLimitBurst` cheksiz restart tsiklini to'xtatadi. Resurs cheklovlari ham unit'da: MemoryMax, CPUQuota (cgroups). Xavfsizlik: User=, NoNewPrivileges=yes, ProtectSystem=strict."
-        },
-        {
-          "id": 30561,
-          "code": "LX7",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Zombie jarayon nima va uni qanday yo'qotasan?",
-          "explanation": "Zombie allaqachon o'lik — unga signal ta'sir qilmaydi. Ko'p zombie PID tugashiga olib keladi (pid_max). Konteynerda PID 1 bo'lgan ilova wait() qilmasa zombie yig'iladi — tini yoki `docker run --init` ishlatiladi. Orphan esa — ota-jarayoni o'lgan, lekin o'zi tirik jarayon."
-        },
-        {
-          "id": 30562,
-          "code": "LX8",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "`ps aux` dagi STAT ustunidagi `D` holati nimani bildiradi?",
-          "explanation": "Boshqa holatlar: R — ishlayapti/navbatda, S — interruptible sleep, T — to'xtatilgan, Z — zombie. Ko'p D-holat jarayonlar load average'ni oshiradi, CPU esa bo'sh turadi. Sabab: sekin disk, osilgan NFS, yadro drayveri."
-        },
-        {
-          "id": 30563,
-          "code": "LX9",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "`fork()` va `exec()` farqi?",
-          "explanation": "Copy-on-write tufayli fork arzon — sahifalar faqat yozilganda nusxalanadi. Redis BGSAVE shu mexanizmdan foydalanadi (katta yozish yukida xotira ikki barobarga yaqinlashishi mumkin). Dockerfile'da exec-form ENTRYPOINT ilovani to'g'ridan-to'g'ri PID 1 qiladi."
-        },
-        {
-          "id": 30665,
-          "code": "LX31",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Monolitik va mikrokernel farqi? Linux qaysi biri?",
-          "explanation": "Mikrokernel misollari: MINIX, QNX, seL4. Linus–Tanenbaum bahsi (1992) mashhur. Linux'da modular dizayn: `lsmod`, `modprobe`, `/lib/modules/$(uname -r)`."
-        },
-        {
-          "id": 30666,
-          "code": "LX32",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Kernel modul nima va qanday boshqariladi?",
-          "explanation": "Modul kernel huquqi bilan ishlaydi — imzolanmagan modul (Secure Boot) xavfli. Blacklist: /etc/modprobe.d/*.conf. `uname -r` — joriy kernel versiyasi; modullar aynan shu versiyaga mos bo'lishi kerak (DKMS avtomatik qayta yig'adi)."
-        },
-        {
-          "id": 30667,
-          "code": "LX33",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Linux scheduler (CFS/EEVDF) va `nice` qiymati nima?",
-          "explanation": "Oddiy foydalanuvchi faqat nice'ni oshira oladi (ustunlikni kamaytirish). Real-time siyosatlar: SCHED_FIFO, SCHED_RR (`chrt`). I/O ustunligi alohida: `ionice`. Konteynerlarda cgroup cpu.weight shu mexanizmga ulanadi."
-        },
-        {
-          "id": 30668,
-          "code": "LX34",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Virtual xotira va page fault nima?",
-          "explanation": "Noto'g'ri manzilga murojaat esa — segfault (SIGSEGV). Sahifa odatda 4KB; Huge Pages (2MB) TLB miss'ni kamaytiradi (DB'lar uchun), THP ba'zan latency spike beradi. `ps -o min_flt,maj_flt`, `/usr/bin/time -v`."
-        },
-        {
-          "id": 30692,
-          "code": "LX58",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "`ls -l /etc/passwd` buyrug'ini bajarganda nima sodir bo'ladi (shell'dan kernelgacha)?",
-          "explanation": "Bu savol kernel, shell, fayl tizimi va jarayon tushunchalarini bitta zanjirda tekshiradi. `strace ls -l /etc/passwd` bilan o'zingiz ko'rib chiqing."
-        },
-        {
-          "id": 31338,
-          "code": "DX54",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Jarayon prioritet: `nice`, `renice`, `ionice`, `taskset`/CPU affinity.",
-          "explanation": "nice -20 (eng yuqori) .. 19 (eng past), oddiy user faqat pasaytira oladi. renice ishlab turganini o'zgartiradi. ionice — disk prioriteti (-c3 idle). taskset — jarayonni ma'lum core'larga bog'lash."
-        },
-        {
-          "id": 31339,
-          "code": "DX55",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "`/proc/PID/` ichida nimalar bor va debugda qanday foydalanasan?",
-          "explanation": "cmdline, environ, status (VmRSS, Threads, State), limits, fd/ (ochiq fayllar), cwd, exe, maps, stack, io, cgroup, oom_score. Hech qanday vositasiz jarayonni o'rganish mumkin."
-        },
-        {
-          "id": 33464,
-          "code": "LX60",
-          "level": "M",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Linux'da process va thread farqi? `fork()` va `exec()` nima qiladi?",
-          "explanation": "Process — alohida xotira manzil maydoni; thread — bitta process ichida xotirani bo'lishadi (Linux'da ikkalasi ham `clone()` bilan yaratilgan task). fork — joriy process nusxasi (copy-on-write); exec — process ichidagi dasturni boshqasiga almashtiradi. Shell buyruqni fork+exec bilan ishga tushiradi."
-        },
-        {
-          "id": 30669,
-          "code": "LX35",
-          "level": "S",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Kernel panic va kernel oops farqi?",
-          "explanation": "Tahlil: kdump/kexec bilan crash dump yig'ish, `crash` vositasi. Production'da `kernel.panic_on_oops=1` — beqaror holatda ishlashdan ko'ra reboot yaxshiroq. Bulutda serial console loglari muhim."
-        },
-        {
-          "id": 30670,
-          "code": "LX36",
-          "level": "S",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "eBPF nima va nega DevOps'da mashhur?",
-          "explanation": "Vositalar: bcc (execsnoop, opensnoop, biolatency, tcpretrans), bpftrace bir qatorli skriptlar. strace'dan farqli — production'da xavfsiz. Kubernetes'da kube-proxy o'rnini (Cilium) iptables'siz bosadi."
-        },
-        {
-          "id": 33510,
-          "code": "LX61",
-          "level": "St",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "`epoll`, `select`/`poll` va `io_uring` farqi? Nega Nginx/Go yuz minglab ulanishni ko'taradi?",
-          "explanation": "select/poll har chaqiruvda barcha FD'larni kernel'ga beradi va tekshiradi — O(n). epoll — kernel tayyor FD'lar ro'yxatini o'zi yuritadi, faqat tayyorlarini qaytaradi — O(tayyorlar). io_uring — umumiy ring buffer'lar orqali asinxron I/O: syscall soni minimal, disk I/O ham haqiqiy async."
-        },
-        {
-          "id": 34077,
-          "code": "JR77",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Terminalda `ls` yozib Enter bossangiz, ostida nima bo'ladi?",
-          "explanation": "Shell buyruqni parse qiladi, PATH'dan topadi, `fork()` bilan nusxa ochadi, bolada `execve()` bilan `ls` ni yuklaydi, ota `wait()` qiladi."
-        },
-        {
-          "id": 34078,
-          "code": "JR78",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Syscall nima va nega dasturlar kernel'ga to'g'ridan-to'g'ri murojaat qilolmaydi?",
-          "explanation": "Dastur user space'da ishlaydi; disk, tarmoq, xotiraga kirish faqat kernel orqali — syscall (open, read, write, fork) bilan."
-        },
-        {
-          "id": 34079,
-          "code": "JR79",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "`kill PID` qanday ishlaydi? SIGTERM va SIGKILL farqi?",
-          "explanation": "`kill` jarayonga signal yuboradi. SIGTERM (15) — iltimos, tozalab chiq; ushlash mumkin. SIGKILL (9) — kernel darhol o'ldiradi, ushlab bo'lmaydi."
-        },
-        {
-          "id": 34080,
-          "code": "JR80",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "`/proc` papkasi nima? U diskda saqlanadimi?",
-          "explanation": "Yo'q — virtual filesystem, kernel uni o'qilganda yaratadi. Jarayonlar va tizim holati haqida ma'lumot beradi."
-        },
-        {
-          "id": 34081,
-          "code": "JR81",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "File descriptor nima?",
-          "explanation": "Jarayon ochgan fayl/socket/pipe uchun kernel bergan butun son. 0 — stdin, 1 — stdout, 2 — stderr."
-        },
-        {
-          "id": 34082,
-          "code": "JR82",
-          "level": "J",
-          "type": "card",
-          "topic": "Kernel & processes",
-          "domain": "linux",
-          "section": "v11",
-          "question": "Zombie va orphan jarayon nima?",
-          "explanation": "Zombie — tugagan, lekin ota hali `wait()` qilmagan (faqat jadvalda yozuv). Orphan — otasi o'lgan, init/systemd (PID 1) asrab oladi."
-        }
-      ]
-    },
-    {
-      "id": "v12",
-      "name": "Memory, disk & troubleshooting",
+      "id": "v13",
+      "name": "Network & troubleshooting",
       "domain": "linux",
       "topics": [
         "Troubleshooting"
       ],
       "questions": [
         {
-          "id": 30541,
-          "code": "DO7",
-          "level": "J",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "Serverda disk to'lib qoldi. Birinchi qaysi buyruqlar?",
-          "explanation": "Klassik tuzoq: log fayl o'chirilgan, lekin jarayon uni hali ochiq ushlab turibdi — joy bo'shamaydi. `lsof +L1` bilan topiladi; jarayonni qayta ishga tushirish yoki `> file` bilan truncate qilish kerak. Oldini olish: logrotate, alert 80%da."
-        },
-        {
-          "id": 30542,
-          "code": "DO8",
+          "id": 30560,
+          "code": "LX6",
           "level": "M",
           "type": "card",
           "topic": "Troubleshooting",
           "domain": "linux",
-          "section": "v12",
-          "question": "Load average 16, CPU foydalanish esa 10%. Nima bo'lishi mumkin?",
-          "explanation": "Linux'da load = running + runnable + D-state. Yuqori iowait, to'yingan disk (%util ~100) yoki osilib qolgan tarmoq fayl tizimi odatiy sabablar. Load'ni yadrolar soni bilan solishtiring (`nproc`)."
+          "section": "v13",
+          "question": "Qaysi jarayon 8080 portni band qilganini qanday topasan?",
+          "explanation": "ss — netstat'ning zamonaviy va tezroq o'rnini bosuvchisi: -l listening, -t TCP, -n raqamli, -p jarayon (boshqa foydalanuvchi jarayoni uchun root kerak). 'address already in use' ko'pincha eski jarayon yoki TIME_WAIT (SO_REUSEADDR yechadi)."
         },
         {
-          "id": 30565,
-          "code": "LX11",
+          "id": 30571,
+          "code": "LX17",
           "level": "M",
           "type": "card",
           "topic": "Troubleshooting",
           "domain": "linux",
-          "section": "v12",
-          "question": "`free -m` da `available` kam, `buff/cache` esa katta. Xotira yetishmayaptimi?",
-          "explanation": "'Linux ate my RAM' — klassik noto'g'ri tushuncha. `echo 3 > /proc/sys/vm/drop_caches` production'da deyarli hech qachon kerak emas (faqat benchmark). Haqiqiy bosim belgilari: swap in/out (vmstat si/so), PSI (/proc/pressure/memory), OOM killer loglari."
-        },
-        {
-          "id": 30566,
-          "code": "LX12",
-          "level": "M",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "OOM killer nima va qaysi jarayonni tanlaydi?",
-          "explanation": "Konteynerda cgroup limiti oshsa, o'sha cgroup ichida OOM bo'ladi (K8s: OOMKilled, exit code 137 = 128+9). Kritik jarayonlarni (sshd) oom_score_adj=-1000 bilan himoyalash mumkin. Go ilovada GOMEMLIMIT'ni konteyner limitidan biroz pastga qo'yish GC'ni ertaroq ishga tushiradi."
-        },
-        {
-          "id": 30568,
-          "code": "LX14",
-          "level": "M",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "Disk to'la, `du` esa kam joy ko'rsatyapti. Nega?",
-          "snippet": "$ df -h /\n/dev/sda1  50G  50G  0  100% /\n$ du -sh / 2>/dev/null\n12G  /",
-          "explanation": "Klassik holat: `rm app.log` qilingan, ilova esa unga yozishda davom etyapti. Boshqa sabablar: mount qilingan katalog ostiga 'yashiringan' fayllar (mount'dan oldin yozilgan), ext4 root uchun zaxira bloklar (5%). logrotate'da copytruncate yoki ilovaga signal (reopen) kerak."
-        },
-        {
-          "id": 30569,
-          "code": "LX15",
-          "level": "M",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "`No space left on device`, lekin `df -h` 40% bo'sh ko'rsatyapti. Sabab?",
-          "explanation": "Inode soni ext4'da format vaqtida belgilanadi. Topish: `find / -xdev -type f | cut -d/ -f2-3 | sort | uniq -c | sort -n | tail`. XFS inode'larni dinamik ajratadi."
-        },
-        {
-          "id": 31315,
-          "code": "DX31",
-          "level": "M",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "Server qotib qoldi (javob bermayapti / juda sekin). Qadamma-qadam nima qilasan?",
-          "explanation": "Avval kirish yo'li (SSH/konsol), keyin USE metodi: CPU, RAM, disk IO, tarmoq, keyin jarayon darajasi va loglar. Tez stabillashtir (mitigation), keyin root cause. 60 soniyalik checklist: uptime, dmesg, vmstat, mpstat, pidstat, iostat, free, sar, top."
+          "section": "v13",
+          "question": "Serverda minglab `TIME_WAIT` ulanishlar. Muammomi?",
+          "explanation": "tcp_tw_recycle NAT ortidagi clientlarni buzardi va Linux 4.12 da olib tashlandi. Haqiqiy belgisi: 'cannot assign requested address' (ephemeral port tugashi, ip_local_port_range). Eng yaxshi yechim — ulanishlarni qayta ishlatish."
         },
         {
           "id": 31316,
@@ -18680,9 +18241,9 @@
           "type": "card",
           "topic": "Troubleshooting",
           "domain": "linux",
-          "section": "v12",
-          "question": "`top` natijasini o'qi: load average, %Cpu qatoridagi us/sy/ni/id/wa/hi/si/st, RES/VIRT/SHR.",
-          "explanation": "load — run queue + D-state o'rtachasi (core soni bilan solishtir). us user, sy kernel, wa IO kutish, st hypervisor o'g'irlagan. RES — haqiqiy RAM, VIRT — virtual manzil fazosi, SHR — shared."
+          "section": "v13",
+          "question": "DNS muammosini qanday tekshirasan?",
+          "explanation": "dig resolv.conf'dan foydalanadi, lekin nsswitch/hosts'ni chetlab o'tadi — getent ilova bilan bir xil yo'ldan yuradi. K8s'da ndots:5 tashqi domenlar uchun ko'p ortiqcha so'rov beradi (FQDN oxiriga nuqta yoki ndots kamaytirish)."
         },
         {
           "id": 31317,
@@ -18691,98 +18252,20 @@
           "type": "card",
           "topic": "Troubleshooting",
           "domain": "linux",
-          "section": "v12",
-          "question": "`vmstat 1` va `iostat -xz 1` ustunlarini tushuntir.",
-          "explanation": "vmstat: r, b, swpd, free, buff, cache, si, so, bi, bo, in, cs, us, sy, id, wa, st. iostat -x: r/s, w/s, rkB/s, wkB/s, r_await, w_await, aqu-sz, %util."
+          "section": "v13",
+          "question": "SSH serverni qanday xavfsizlashtirasan?",
+          "explanation": "Zamonaviy yondashuv: SSH kalitlar o'rniga qisqa muddatli sertifikatlar (Vault SSH CA, Teleport) yoki umuman SSH'siz boshqaruv (AWS SSM). Port o'zgartirish faqat log shovqinini kamaytiradi, xavfsizlik bermaydi."
         },
         {
-          "id": 31318,
-          "code": "DX34",
+          "id": 30542,
+          "code": "DO8",
           "level": "M",
           "type": "card",
           "topic": "Troubleshooting",
           "domain": "linux",
-          "section": "v12",
-          "question": "Qaysi jarayon ko'p RAM / CPU yeyapti? Buyruqlar va flaglar.",
-          "explanation": "`ps aux --sort=-%mem | head`, `ps -eo pid,ppid,user,%cpu,%mem,rss,etime,cmd --sort=-%cpu | head`, `top`/`htop`, `pidstat -r 1`, `smem`, `/proc/PID/status`."
-        },
-        {
-          "id": 31319,
-          "code": "DX35",
-          "level": "M",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "`lsof` va `strace` — eng kerakli ishlatilishlar?",
-          "explanation": "lsof: kim faylni/portni ochgan, o'chirilgan lekin ochiq fayllar, FD soni. strace: jarayon qaysi syscall'da osilgan, qaysi faylni topolmayapti, vaqt qayerga ketyapti."
-        },
-        {
-          "id": 31323,
-          "code": "DX39",
-          "level": "M",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "Disk IO bottleneck'ni qanday aniqlaysan va qaysi jarayon aybdor?",
-          "explanation": "`iostat -xz 1` (await, %util, aqu-sz), `vmstat` wa/b, `iotop -oPa`, `pidstat -d 1`, D-state jarayonlar. Keyin sabab: swap, log, DB checkpoint, backup, noatime yo'q."
-        },
-        {
-          "id": 31325,
-          "code": "DX41",
-          "level": "M",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "`free -h`, `/proc/meminfo` va \"Linux RAM'ni yeyapti\" (page cache) — qanday o'qiysan?",
-          "explanation": "Bo'sh RAM — isrof; kernel uni page cache uchun ishlatadi va kerak bo'lganda qaytaradi. Haqiqiy ko'rsatkich — `available`, `free` emas. Muammo belgisi: available past + swap faol + OOM."
-        },
-        {
-          "id": 32050,
-          "code": "DZ06",
-          "level": "M",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "`sar` (sysstat) nima va o'tgan voqeani qanday tahlil qilasan? (\"Kecha soat 3 da server sekinlashgan\")",
-          "explanation": "sar har 10 daqiqada (sozlanadi) CPU, RAM, IO, tarmoq statistikasini `/var/log/sysstat` (`/var/log/sa`)ga yozadi. Real vaqt vositalari (top) o'tmishni ko'rsatmaydi — sar ko'rsatadi. `sar -u/-r/-b/-d/-n DEV/-q -f fayl -s -e`."
-        },
-        {
-          "id": 30544,
-          "code": "DO10",
-          "level": "S",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "Production serverda ilova sekinlashdi. Linux darajasida qanday tekshirasan?",
-          "explanation": "Brendan Gregg'ning '60 soniyada Linux tahlili' ro'yxati — intervyuda tizimli yondashuvni ko'rsatish muhim, tasodifiy buyruqlarni emas.",
-          "source": "https://www.brendangregg.com/usemethod.html"
-        },
-        {
-          "id": 30564,
-          "code": "LX10",
-          "level": "S",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "Jarayon osilib qoldi, CPU 0%. Nima qilayotganini qanday ko'rasan?",
-          "explanation": "Odatiy topilmalar: futex (lock kutish — deadlock), read on socket (timeout'siz tarmoq chaqiruvi), connect (DNS/firewall), flock. strace production'da ehtiyotkorlik bilan — jarayonni sezilarli sekinlashtiradi; eBPF vositalar (bpftrace, offcputime) yengilroq."
-        },
-        {
-          "id": 30570,
-          "code": "LX16",
-          "level": "S",
-          "type": "card",
-          "topic": "Troubleshooting",
-          "domain": "linux",
-          "section": "v12",
-          "question": "`fsync` nima uchun kerak va DB'lar uchun nega muhim?",
-          "explanation": "Postgres WAL commit'da fsync qiladi (synchronous_commit). 'fsyncgate' (2018): fsync xatosidan keyin qayta urinish xavfsiz emasligi aniqlandi — Postgres endi panic qiladi. Yangi fayl uchun katalogni ham fsync qilish kerak. Atomik yozish: vaqtinchalik faylga yozish, fsync, rename."
+          "section": "v13",
+          "question": "Load average 16, CPU foydalanish esa 10%. Nima bo'lishi mumkin?",
+          "explanation": "Linux'da load = running + runnable + D-state. Yuqori iowait, to'yingan disk (%util ~100) yoki osilib qolgan tarmoq fayl tizimi odatiy sabablar. Load'ni yadrolar soni bilan solishtiring (`nproc`)."
         },
         {
           "id": 31320,
@@ -19085,7 +18568,7 @@
           "code": "LX19",
           "level": "S",
           "type": "card",
-          "topic": "Networking & security",
+          "topic": "Troubleshooting",
           "domain": "linux",
           "section": "v13",
           "question": "`curl` sekin — 5 soniya kutib keyin javob beradi. Qayerda yo'qolayotganini qanday aniqlaysan?",
@@ -19096,286 +18579,23 @@
           "code": "LX20",
           "level": "S",
           "type": "card",
-          "topic": "Networking & security",
+          "topic": "Troubleshooting",
           "domain": "linux",
           "section": "v13",
           "question": "`iptables`/`nftables` da DROP va REJECT farqi?",
           "explanation": "Ichki tarmoqda REJECT diagnostikani osonlashtiradi va tez fail beradi; tashqi hujumchilarga DROP kam ma'lumot beradi. Debugging: `iptables -L -n -v` hisoblagichlari, `conntrack -L`; to'lgan conntrack jadvali ('nf_conntrack: table full') paketlarni tashlaydi."
         },
         {
-          "id": 30575,
-          "code": "LX21",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "SSH serverni qanday xavfsizlashtirasan?",
-          "explanation": "Zamonaviy yondashuv: SSH kalitlar o'rniga qisqa muddatli sertifikatlar (Vault SSH CA, Teleport) yoki umuman SSH'siz boshqaruv (AWS SSM). Port o'zgartirish faqat log shovqinini kamaytiradi, xavfsizlik bermaydi."
-        },
-        {
-          "id": 30577,
-          "code": "LX23",
+          "id": 30544,
+          "code": "DO10",
           "level": "S",
           "type": "card",
-          "topic": "Networking & security",
+          "topic": "Troubleshooting",
           "domain": "linux",
           "section": "v13",
-          "question": "Konteyner Linux'da qanday izolyatsiya qilinadi?",
-          "explanation": "Konteynerlar bitta yadroni bo'lishadi — yadro zaifligi hamma konteynerga ta'sir qiladi (shuning uchun gVisor, Kata, Firecracker). Root konteyner ichida hostda ham root (user namespace ishlatilmasa) — rootless va runAsNonRoot shuning uchun muhim."
-        },
-        {
-          "id": 30578,
-          "code": "LX24",
-          "level": "S",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "Konteynerda Go/Java ilova CPU limiti bilan sekin ishlayapti, CPU esa limitgacha yetmayapti. Nima bo'lishi mumkin?",
-          "explanation": "Tekshirish: cgroup'dagi cpu.stat (nr_throttled, throttled_usec). Yechim: GOMAXPROCS'ni limitga moslash (Go 1.25+ avtomatik, oldin automaxprocs), limitni oshirish yoki CPU limitini olib tashlab faqat request qo'yish."
-        },
-        {
-          "id": 30680,
-          "code": "LX46",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "Unix domain socket va TCP socket farqi?",
-          "explanation": "Misollar: /var/run/docker.sock (unga kirish = host'da root!), PostgreSQL /var/run/postgresql/.s.PGSQL.5432. Konteynerlar o'rtasida sidecar bilan ham ishlatiladi. `ss -xl` — ro'yxat."
-        },
-        {
-          "id": 31327,
-          "code": "DX43",
-          "level": "J",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`ip` buyrug'i: IP manzil, route, interfeyslarni ko'rish. `ifconfig`/`netstat` bilan farqi?",
-          "explanation": "`ip a` manzillar, `ip r` route, `ip link` interfeys, `ip neigh` ARP. ifconfig/netstat/route — net-tools, eskirgan; o'rniga iproute2 (`ip`, `ss`)."
-        },
-        {
-          "id": 31328,
-          "code": "DX44",
-          "level": "J",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`ss -tulpn` flaglari nima? Port ochiqligini qanday tekshirasan?",
-          "explanation": "-t TCP, -u UDP, -l listening, -p process, -n raqamli (DNS/servis nomi yo'q). Lokal: `ss -tlnp | grep :80`; masofadan: `nc -zv host 80`, `curl -v`, `telnet`."
-        },
-        {
-          "id": 31329,
-          "code": "DX45",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`curl` kerakli flaglari: debug, header, method, timeout, TLS?",
-          "explanation": "-v verbose, -I faqat header, -X method, -H header, -d data, -o/-O, -L redirect, -k TLS tekshirmaslik, --resolve, -w timing, --connect-timeout/-m, -s/-S, -f."
-        },
-        {
-          "id": 31330,
-          "code": "DX46",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`dig` va `nslookup`: DNS'ni qanday tekshirasan? `/etc/hosts`, `/etc/resolv.conf`?",
-          "explanation": "`dig +short x.com`, `dig x.com A/AAAA/MX/CNAME`, `dig @8.8.8.8 x.com`, `dig +trace`. Resolution tartibi `/etc/nsswitch.conf` (`hosts: files dns`): avval /etc/hosts, keyin resolv.conf'dagi nameserver."
-        },
-        {
-          "id": 31331,
-          "code": "DX47",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`tcpdump` bilan trafikni qanday ushlaysan? Kerakli filtrlar.",
-          "explanation": "`tcpdump -i any -nn port 443`, host/net/port filtrlari, -w faylga (Wireshark'da ochish), -A/-X payload, -c count, SYN/RST flaglari bo'yicha filtr."
-        },
-        {
-          "id": 31332,
-          "code": "DX48",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "Firewall: ufw, firewalld, iptables, nftables — farqi? Portni qanday ochasan?",
-          "explanation": "Hammasining ostida kernel netfilter. iptables — eski CLI, nftables — yangi. ufw (Ubuntu) va firewalld (RHEL) — ular ustidagi qulay frontend."
-        },
-        {
-          "id": 31333,
-          "code": "DX49",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "\"Servis ishlayapti, lekin tashqaridan ochilmayapti\". Qatlamma-qatlam tekshir.",
-          "explanation": "Ichkaridan tashqariga: jarayon ishlayaptimi -> qaysi IP/portda listen (`ss -tlnp`) -> lokal `curl` -> host firewall -> cloud security group/NACL -> LB/target health -> DNS -> client tomoni."
-        },
-        {
-          "id": 31334,
-          "code": "DX50",
-          "level": "S",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`ping` ishlaydi, lekin ulanish bo'lmaydi / sekin. `traceroute`, `mtr` va MTU muammosi.",
-          "explanation": "ping (ICMP) != TCP portiga yo'l. mtr — har hop'da loss/latency. Kichik so'rov ishlaydi, katta javob osiladi — PMTU/MTU muammosi (VPN, overlay tarmoq), ICMP bloklangan."
-        },
-        {
-          "id": 31335,
-          "code": "DX51",
-          "level": "S",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "SELinux / AppArmor ilovani bloklayapti. Qanday aniqlaysan va to'g'ri hal qilasan?",
-          "explanation": "Belgi: ruxsatlar to'g'ri, lekin \"Permission denied\". `getenforce`, `ausearch -m avc -ts recent`, `/var/log/audit/audit.log`. To'g'ri yechim — context/boolean/port (semanage, restorecon), `setenforce 0` emas."
-        },
-        {
-          "id": 32047,
-          "code": "DZ03",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "Yangi Linux serverni production'ga chiqarishdan oldin xavfsizlik checklist'i (hardening).",
-          "explanation": "Update + avtomatik security patch; faqat kalit bilan SSH, root login yo'q; firewall default deny; keraksiz servis/portlarni o'chirish; least privilege sudo; vaqt sinxroni; loglar markaziy; auditd; fail2ban; disk shifrlash/secret'lar; CIS benchmark bilan tekshirish (Lynis)."
-        },
-        {
-          "id": 32048,
-          "code": "DZ04",
-          "level": "S",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "auditd nima? Kim `/etc/passwd`ni o'zgartirdi yoki kim `sudo` bilan nima qildi — qanday topasan?",
-          "explanation": "auditd — kernel audit tizimi: syscall va fayl kirishlarini qoida bo'yicha qayd qiladi (kim, qachon, qaysi jarayon, auid — dastlabki login user). `auditctl -w fayl -p wa -k kalit`, qidirish `ausearch -k`, hisobot `aureport`."
-        },
-        {
-          "id": 32049,
-          "code": "DZ05",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "Ochiq portlar va servislarni tashqaridan audit qilish: `nmap` asosiy flaglari.",
-          "explanation": "`nmap -sT/-sS` port skan, `-p-` hamma portlar, `-sV` servis versiyasi, `-sU` UDP, `-Pn` ping'siz, `-O` OS, `--script ssl-enum-ciphers`. Faqat o'zingga tegishli yoki ruxsat berilgan tizimlarni skanerla."
-        },
-        {
-          "id": 33135,
-          "code": "DW12",
-          "level": "S",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "DDoS / SYN flood paytida Linux server darajasida nima qila olasan?",
-          "explanation": "Haqiqiy himoya — tarmoq chetida (CDN/cloud DDoS protection, upstream). Host darajasida: `tcp_syncookies`, backlog, rate limit (nftables/iptables hashlimit, nginx limit_req), conntrack sozlash, keraksiz portlarni yopish, monitoring. Aniqla: qaysi turdagi hujum (L3/L4 volumetric yoki L7)."
-        },
-        {
-          "id": 33136,
-          "code": "DW13",
-          "level": "S",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "iptables qoidasi qo'shding va o'zingni serverdan chiqarib yubording. Bunga qanday yo'l qo'ymaslik kerak?",
-          "explanation": "Masofadan firewall o'zgartirishda: avval ESTABLISHED va SSH'ga ruxsat, keyin DROP; avtomatik rollback (`at`/`sleep && iptables-restore`, `netplan try`, `firewall-cmd --timeout`); konsol kirish tayyor; o'zgarishni IaC orqali va canary hostda sinash."
-        },
-        {
-          "id": 33414,
-          "code": "WN11",
-          "level": "M",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "Network namespace va veth: konteyner tarmog'i qanday ishlaydi (`ip netns` bilan)?",
-          "explanation": "Network namespace — alohida tarmoq stek (interfeys, route, iptables). veth — ikki uchli virtual kabel: bir uchi namespace ichida, ikkinchisi host'da (yoki bridge'da). Docker/K8s CNI aynan shunday qiladi."
-        },
-        {
-          "id": 34008,
-          "code": "JR8",
-          "level": "J",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "Serverda qaysi portlar ochiq va qaysi jarayon tinglayotganini qanday bilasiz?",
-          "explanation": "`ss -tulpn` (yoki eski `netstat -tulpn`)."
-        },
-        {
-          "id": 34009,
-          "code": "JR9",
-          "level": "J",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`ufw` bilan faqat SSH, HTTP, HTTPS ni qanday ochasiz?",
-          "explanation": "Default deny incoming, keyin kerakli portlarga allow. SSH'ni enable'dan oldin ochish shart."
-        },
-        {
-          "id": 34010,
-          "code": "JR10",
-          "level": "J",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`iptables` da INPUT, OUTPUT, FORWARD chain'lari nima?",
-          "explanation": "INPUT — serverga kiruvchi, OUTPUT — serverdan chiquvchi, FORWARD — server orqali o'tuvchi (router) paketlar."
-        },
-        {
-          "id": 34011,
-          "code": "JR11",
-          "level": "J",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "`ping` ishlamasa, bu server o'chiq degani mi?",
-          "explanation": "Yo'q. ICMP firewall'da bloklangan bo'lishi mumkin. Portni `nc`/`curl` bilan tekshiring."
-        },
-        {
-          "id": 34012,
-          "code": "JR12",
-          "level": "J",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "fail2ban nima uchun ishlatiladi?",
-          "explanation": "Loglarda ko'p muvaffaqiyatsiz login ko'rgan IP'ni vaqtincha firewall orqali bloklaydi (brute-force himoyasi)."
-        },
-        {
-          "id": 34013,
-          "code": "JR13",
-          "level": "J",
-          "type": "card",
-          "topic": "Networking & security",
-          "domain": "linux",
-          "section": "v13",
-          "question": "SSH serverni xavfsizlashtirishning eng oddiy 4 qadami?",
-          "explanation": "Key auth, parol login o'chirish, root login o'chirish, firewall/fail2ban."
+          "question": "Production serverda ilova sekinlashdi. Linux darajasida qanday tekshirasan?",
+          "explanation": "Brendan Gregg'ning '60 soniyada Linux tahlili' ro'yxati — intervyuda tizimli yondashuvni ko'rsatish muhim, tasodifiy buyruqlarni emas.",
+          "source": "https://www.brendangregg.com/usemethod.html"
         }
       ]
     },

@@ -40,6 +40,17 @@
       "explanation": "Bootloader: kernel tanlash menyusi, kernel + initramfs yuklaydi, cmdline uzatadi. `/etc/default/grub` tahrirlanadi, keyin `update-grub` / `grub2-mkconfig -o ...`. `grub.cfg`ni qo'lda tahrirlama."
     },
     {
+      "id": 31247,
+      "code": "LB06",
+      "level": "J",
+      "type": "card",
+      "topic": "Boot & runlevels",
+      "domain": "linux",
+      "section": "v8",
+      "question": "Runlevel nima? 0–6 qiymatlari.",
+      "explanation": "SysV init holatlari: 0 halt, 1 single-user, 2–4 multi-user (distroga qarab), 3 multi-user + network (text), 5 graphical, 6 reboot."
+    },
+    {
       "id": 31245,
       "code": "LB04",
       "level": "M",
@@ -60,17 +71,6 @@
       "section": "v8",
       "question": "Kernel command line nima? Foydali parametrlar.",
       "explanation": "Bootloader kernel'ga uzatadigan parametrlar: `root=`, `ro`, `quiet`, `init=`, `systemd.unit=`, `console=`, `mitigations=`, `cgroup` sozlamalari. `/proc/cmdline` da ko'rinadi."
-    },
-    {
-      "id": 31247,
-      "code": "LB06",
-      "level": "J",
-      "type": "card",
-      "topic": "Boot & runlevels",
-      "domain": "linux",
-      "section": "v8",
-      "question": "Runlevel nima? 0–6 qiymatlari.",
-      "explanation": "SysV init holatlari: 0 halt, 1 single-user, 2–4 multi-user (distroga qarab), 3 multi-user + network (text), 5 graphical, 6 reboot."
     },
     {
       "id": 31248,
@@ -106,6 +106,17 @@
       "explanation": "rescue — single-user: local FS mount, asosiy servislar, network yo'q, root shell. emergency — eng minimal: root `/` read-only, boshqa hech narsa mount yo'q. FS/fstab buzilganda — emergency."
     },
     {
+      "id": 31254,
+      "code": "LB13",
+      "level": "M",
+      "type": "card",
+      "topic": "Boot & runlevels",
+      "domain": "linux",
+      "section": "v8",
+      "question": "systemd target'lar va `WantedBy=multi-user.target` nima? `systemctl enable` aslida nima qiladi?",
+      "explanation": "Target — unit'lar guruhi (sinxronizatsiya nuqtasi). `enable` `[Install]` bo'yicha `/etc/systemd/system/multi-user.target.wants/` ga symlink yaratadi — target ishga tushganda servis ham tortiladi."
+    },
+    {
       "id": 31251,
       "code": "LB10",
       "level": "S",
@@ -139,15 +150,15 @@
       "explanation": "`systemd-analyze` (firmware/loader/kernel/userspace vaqti), `systemd-analyze blame`, `critical-chain`, `plot > boot.svg`; `journalctl -b` timeout'lar (masalan, network-online, fstab'dagi yo'q disk 90s)."
     },
     {
-      "id": 31254,
-      "code": "LB13",
-      "level": "M",
+      "id": 30581,
+      "code": "LX27",
+      "level": "S",
       "type": "card",
       "topic": "Boot & runlevels",
       "domain": "linux",
       "section": "v8",
-      "question": "systemd target'lar va `WantedBy=multi-user.target` nima? `systemctl enable` aslida nima qiladi?",
-      "explanation": "Target — unit'lar guruhi (sinxronizatsiya nuqtasi). `enable` `[Install]` bo'yicha `/etc/systemd/system/multi-user.target.wants/` ga symlink yaratadi — target ishga tushganda servis ham tortiladi."
+      "question": "Server boot bo'lish jarayonini BIOS'dan login'gacha tushuntirib ber.",
+      "explanation": "Debugging: `systemd-analyze blame`/`critical-chain` — sekin boot; `journalctl -b -1` — oldingi boot loglari; kernel panic uchun serial console. Bulutda: instance console output/screenshot."
     },
     {
       "id": 31255,
